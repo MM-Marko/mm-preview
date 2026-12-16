@@ -191,7 +191,7 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
   var fp = new URLSearchParams();
   pass.forEach(function(k){ if(q.get(k)) fp.set(k, q.get(k)); });
   if (key) fp.set("p", key);
-  if (v) fp.set("persona", v.a);
+  if (v) fp.set("whatBest", v.a);
   function src(where){ var f = new URLSearchParams(fp); f.set("form_place", where); return "https://form.jotform.com/" + CONFIG.FORM_ID + "?" + f.toString(); }
   document.getElementById("formHero").src = src("hero");
   var modalLoaded = false;
