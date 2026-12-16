@@ -252,6 +252,6 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
   });
 })();
 </script>
-<script>{const s=document.getElementById("pv");s.value=location.hash.slice(1);s.onchange=()=>{location.hash=s.value;location.reload()};}</script>
+<script>{const s=document.getElementById("pv");s.value=new URLSearchParams(location.search).get("p")||location.hash.slice(1);s.onchange=()=>{location.href=location.pathname+(s.value?"?p="+s.value:"")};}</script>
 </body>
 </html>
