@@ -50,3 +50,4 @@ input.form-textbox, select.form-dropdown, .jfDropdown-search, input[type=email],
 .jfCard-wrapper:not(.isVisible) { visibility: hidden !important; }
 html body.jfCardForm .jfCard-wrapper.isVisible .jfCard .jfCard-actions .jfInput-button[style*="display:block"],
 html body.jfCardForm .jfCard-wrapper.isVisible .jfCard .jfCard-actions .jfInput-button[style*="display: block"] { display: flex !important; align-items: center !important; justify-content: center !important; visibility: visible !important; opacity: 1 !important; }
+.jfRequiredStar-message { display: none !important; }
