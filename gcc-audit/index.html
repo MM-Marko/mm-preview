@@ -164,7 +164,7 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="logo.png" alt="Savory &amp; Partners crest"><div class="brand">SAVORY <span>&amp;</span> PARTNERS</div><a class="phone" href="tel:+97144301717">Office: +971 (0) 4 430 17 17</a></div></header>
+<div id="pvbar" style="background:#c9a471;color:#011c2b;padding:8px 16px;font:14px 'PT Sans',sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>Preview: pick the ad persona</b> <select id="pv" style="font-size:16px;padding:4px"><option value="">none (default headline)</option><option value="sponsor">sponsor: visa tied to employer</option><option value="renewal">renewal: long-term resident</option><option value="kids">kids: child turning 18</option><option value="travel">travel: needs UK/Schengen visas</option><option value="founder">founder: company + visa + assets</option><option value="wealth">wealth: money slow to move</option></select> <a href="ads/" style="color:#011c2b">See the 18 ads</a></div><header><div class="wrap"><img src="logo.png" alt="Savory &amp; Partners crest"><div class="brand">SAVORY <span>&amp;</span> PARTNERS</div><a class="phone" href="tel:+97144301717">Office: +971 (0) 4 430 17 17</a></div></header>
 
 <!-- ============ RESULT VIEW (shown after the Salesforce form succeeds) ============ -->
 <div id="result"><div class="wrap">
@@ -478,6 +478,11 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
 
   render();
 })();
+</script>
+<script>
+(function(){var sel=document.getElementById("pv"),q=new URLSearchParams(location.search);sel.value=(q.get("p")||"").toLowerCase();
+sel.onchange=function(){var u=new URL(location.href);if(sel.value)u.searchParams.set("p",sel.value);else u.searchParams.delete("p");location.href=u.toString();};
+if(q.get("done")) document.getElementById("pvbar").style.display="none";})();
 </script>
 </body>
 </html>
