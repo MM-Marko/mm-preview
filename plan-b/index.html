@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan B page preview | Millionaire Migrant</title>
+<meta name="claude:search" content="Preview of a dark landing page offering a free 30-minute Plan B Map call. A form sits in the first screen and opens full screen after a short delay. Headline changes with the persona chosen in the bar at the top.">
+<meta name="description" content="A free 30-minute call. You leave with a one-page Plan B Map for your situation.">
+<meta name="robots" content="noindex">
+<script>
+/* ====== SETTINGS: fill these in ====== */
+var CONFIG = {
+  FORM_ID: "REPLACE_WITH_JOTFORM_ID",        // number from the Jotform form URL
+  PIXEL_ID: "1057799943625685",             // MM Meta dataset
+  GA4_ID: "G-TE8Z7G4G1Y",                   // MM GA4 web stream (check it's the right one)
+  YOUTUBE_ID: "",                           // optional: YouTube video ID for the intro video; leave "" to hide
+  POPUP_SECONDS: 20                         // full-screen form opens after this many seconds
+};
+</script>
+<script>window.fbq=function(){};window.gtag=function(){};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--ink:#f4f5f7;--mute:#a7adb8;--gold:#d8b25a;--panel:#141821;--line:#262b36}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.04em;font-size:15px}
+.logo span{color:var(--gold)}
+.hero{padding:36px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.kicker{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+.sub{font-size:19px;color:#d9dce2;margin:0 0 22px;max-width:34em}
+.ticks{list-style:none;padding:0;margin:0 0 24px}
+.ticks li{padding-left:28px;position:relative;margin:8px 0}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.formbox{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.formbox .fhead{background:var(--gold);color:#111;font-weight:800;padding:12px 18px;font-size:15px}
+.formbox iframe{display:block;width:100%;height:560px;border:0}
+.video{aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:6px 0 0;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--panel)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.num{color:var(--gold);font-weight:800;font-size:28px;display:block;margin-bottom:6px}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.sheet{background:#fff;color:#111;border-radius:10px;padding:22px;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.sheet h4{margin:0 0 12px;font-size:16px}
+.sheet .row{border-top:1px solid #e5e5e5;padding:9px 0}
+.sheet .row b{display:block}
+.sheet .blur{filter:blur(4px);user-select:none;color:#555}
+.price{border-left:4px solid var(--gold);padding:6px 0 6px 18px;font-size:19px;max-width:40em}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+details p{color:#d0d3d9;margin:10px 0 0}
+.cta{display:inline-block;background:var(--gold);color:#111;font-weight:800;padding:16px 26px;border-radius:10px;text-decoration:none;font-size:18px;border:0;cursor:pointer}
+footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(11,13,18,.96);border-top:1px solid var(--line);padding:12px 16px;display:none;z-index:40;justify-content:center}
+.sticky.show{display:flex}
+.sticky .cta{width:100%;max-width:520px;text-align:center}
+/* full-screen modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:14px;width:100%;max-width:560px;max-height:94vh;overflow:hidden;position:relative}
+.modal .mhead{background:var(--gold);color:#111;padding:14px 48px 14px 18px;font-weight:800}
+.modal .mhead small{display:block;font-weight:500}
+.modal iframe{display:block;width:100%;height:min(600px,80vh);border:0}
+.modal .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#111}
+@media(max-width:860px){
+ .hero .wrap,.map{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .hero{padding-top:22px}
+ .sub{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div style="background:#d8b25a;color:#111;padding:8px 16px;font:14px Inter,sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>Preview: pick the ad persona</b> <select id="pv" style="font-size:16px;padding:4px"><option value="">none</option><option>exit</option><option>saas</option><option>ecom</option><option>retire</option><option>property</option><option>wealth</option><option>expat</option><option>creator</option><option>remote</option></select></div><header><div class="wrap"><div class="logo">MILLIONAIRE <span>MIGRANT</span></div></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Free 30-minute call</p>
+    <h1 id="headline">Your Plan B, mapped in 30 minutes</h1>
+    <p class="sub" id="subline">Tell us where you stand. On a free call, our team maps your options and you leave with a one-page Plan B Map, yours to keep whether or not you work with us.</p>
+    <ul class="ticks">
+      <li>Where to live, and what it means for your tax</li>
+      <li>Which residency or passport routes fit you, with rough cost and timeline</li>
+      <li>Where your money and business should sit</li>
+    </ul>
+    <div class="video" id="videoWrap" hidden></div>
+  </div>
+  <div class="formbox" id="formTop">
+    <div class="fhead">Get your free Plan B Map: 9 quick questions</div>
+    <div class="mock" style="padding:28px 22px;color:#111;font:16px/1.5 Inter,sans-serif;min-height:520px">
+<div style="height:6px;background:#eee;border-radius:3px;margin-bottom:22px"><div style="width:11%;height:6px;background:#d8b25a;border-radius:3px"></div></div>
+<div style="font-size:13px;color:#777">Question 1 of 9</div>
+<div style="font-size:22px;font-weight:700;margin:6px 0 16px">What best describes you?</div>
+<div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">Selling my company in the next 2 years</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">I run a $1M+ agency or SaaS company</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">I own an online store</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">Planning to retire abroad</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">Something else</div>
+<div style="margin-top:14px;font-size:12px;color:#999">Preview only: the real Jotform card form loads here.</div></div><iframe id="formHero" hidden></iframe>
+  </div>
+</div></div>
+
+<section class="alt"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div class="card"><span class="num">1</span><b>Answer 9 questions</b>Two minutes. It tells us where you are and where you want to be.</div>
+    <div class="card"><span class="num">2</span><b>Pick a time</b>Choose a 30-minute slot that suits you. Most people talk to us within 3 days.</div>
+    <div class="card"><span class="num">3</span><b>Get your Map</b>We walk you through your options on the call and send your one-page Plan B Map the same day.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap map">
+  <div>
+    <h2>What your Plan B Map looks like</h2>
+    <p>One page. Five parts. Written for your situation, not a brochure.</p>
+    <p>It shows where you're exposed today, which routes fit, what each one costs and how long it takes, and the one next step we'd take in your shoes.</p>
+    <a class="cta" href="#formTop" data-open>Get my Plan B Map</a>
+  </div>
+  <div class="sheet" aria-hidden="true">
+    <h4>Plan B Map: sample</h4>
+    <div class="row"><b>1. Where you're exposed today</b><span class="blur">One passport, one tax residence, all accounts in one bank</span></div>
+    <div class="row"><b>2. Routes that fit</b><span class="blur">Residency by investment in two countries, citizenship route</span></div>
+    <div class="row"><b>3. Cost and timeline for each</b><span class="blur">From $X, 4 to 9 months</span></div>
+    <div class="row"><b>4. Where your money should sit</b><span class="blur">Second banking relationship, holding structure</span></div>
+    <div class="row"><b>5. Your next step</b><span class="blur">Start with residency, apply for second passport after</span></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Why talk to us</h2>
+  <div class="grid3">
+    <div class="card"><b>We've done it ourselves</b>Jeremy Savory has moved his own life, residency and business across borders. The advice comes from doing it, not reading about it.</div>
+    <div class="card"><b>We don't sell one country</b>No favourite programme to push. We start from your situation and work out which routes fit.</div>
+    <div class="card"><b>Straight answers</b>If nothing fits you right now, we'll tell you on the call.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it costs</h2>
+  <p class="price">The call and your Plan B Map are free. If you want us to plan and run it with you, our Blueprint starts at $14,000. No pressure either way.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is this a sales call?</summary><p>Partly, and we'll be upfront about it. You get your Plan B Map either way. If you want help to carry it out, we'll explain the Blueprint at the end.</p></details>
+  <details><summary>Who will I talk to?</summary><p>A member of our advisory team who works with people in your situation every week.</p></details>
+  <details><summary>What if no route fits me?</summary><p>We'll tell you, and what would need to change for one to fit.</p></details>
+  <details><summary>Why do you ask about money and budget?</summary><p>Every residency and passport route has a minimum cost. Knowing your range means we only spend your 30 minutes on routes you can actually use.</p></details>
+  <p style="margin-top:28px"><a class="cta" href="#formTop" data-open>Get my free Plan B Map</a></p>
+</div></section>
+
+<footer><div class="wrap">© Millionaire Migrant. Information on this page is general and not tax or legal advice for your situation.</div></footer>
+
+<div class="sticky" id="sticky"><button class="cta" data-open>Get my free Plan B Map</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Plan B Map form">
+  <div class="box">
+    <div class="mhead">Before you go: get your free Plan B Map<small>9 quick questions. Takes 2 minutes.</small></div>
+    <button class="x" id="closeModal" aria-label="Close">×</button>
+    <div style="max-height:80vh;overflow:auto"><div class="mock" style="padding:28px 22px;color:#111;font:16px/1.5 Inter,sans-serif;min-height:520px">
+<div style="height:6px;background:#eee;border-radius:3px;margin-bottom:22px"><div style="width:11%;height:6px;background:#d8b25a;border-radius:3px"></div></div>
+<div style="font-size:13px;color:#777">Question 1 of 9</div>
+<div style="font-size:22px;font-weight:700;margin:6px 0 16px">What best describes you?</div>
+<div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">Selling my company in the next 2 years</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">I run a $1M+ agency or SaaS company</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">I own an online store</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">Planning to retire abroad</div><div style="border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:8px 0">Something else</div>
+<div style="margin-top:14px;font-size:12px;color:#999">Preview only: the real Jotform card form loads here.</div></div></div><iframe id="formModal" hidden></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  var P = {
+    exit: {"h": "Plan your exit before you sign", "s": "Your tax residency on closing day can change what you take home. Get a one-page Plan B Map for your sale, free.", "a": "Selling my company in the next 2 years"},
+    saas: {"h": "Your clients are global. Your paperwork isn't.", "s": "If your company, bank and passport all sit in one country, one rule change hits all three. Map your Plan B in 30 minutes.", "a": "I run a $1M+ agency or SaaS company"},
+    ecom: {"h": "Your store runs from anywhere. So can you.", "s": "Customers in 30 countries, profits taxed in one. See which residency routes fit an online business, free.", "a": "I own an online store"},
+    retire: {"h": "Retire abroad on your terms", "s": "Where you become tax resident decides how much of your pension and savings you keep. Plan it before you move.", "a": "Planning to retire abroad"},
+    property: {"h": "One plan for property in many countries", "s": "Property in three countries usually means tax returns in three countries. We'll map a cleaner setup in 30 minutes.", "a": "I own property in 3+ countries"},
+    wealth: {"h": "Don't keep everything in one country", "s": "Home, bank, company, passport. If one country changes the rules, all of it changes at once. Map your second base.", "a": "Most of my wealth is in one country"},
+    expat: {"h": "Make your move abroad permanent", "s": "Visas get refused and tax deals end. Check if your setup still holds and what a permanent option would take.", "a": "I live abroad on a visa or special tax deal"},
+    creator: {"h": "Built for creators who live everywhere", "s": "You earn from 20 countries and travel most of the year. Your tax residency should be a choice, not an accident.", "a": "I'm a creator earning from many countries"},
+    remote: {"h": "Your laptop goes anywhere. So can your tax residency.", "s": "If you earn in dollars from a laptop, where you live is a choice, and so is a big part of your tax bill.", "a": "I work remotely and earn in dollars"}
+  };
+  var q = new URLSearchParams(location.search);
+  var key = (q.get("p")||location.hash.slice(1)||"").toLowerCase();
+  var v = P[key];
+  if (v) {
+    document.getElementById("headline").textContent = v.h;
+    document.getElementById("subline").textContent = v.s;
+    document.title = v.h + " | Millionaire Migrant";
+  }
+  // Build the Jotform URL with prefill: persona answer + p + UTMs + fbclid
+  var pass = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"];
+  var fp = new URLSearchParams();
+  pass.forEach(function(k){ if(q.get(k)) fp.set(k, q.get(k)); });
+  if (key) fp.set("p", key);
+  if (v) fp.set("persona", v.a);
+  function src(where){ var f = new URLSearchParams(fp); f.set("form_place", where); return "https://form.jotform.com/" + CONFIG.FORM_ID + "?" + f.toString(); }
+  document.getElementById("formHero").src = src("hero");
+  var modalLoaded = false;
+
+  // Optional video
+  if (CONFIG.YOUTUBE_ID) {
+    var vw = document.getElementById("videoWrap");
+    vw.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + CONFIG.YOUTUBE_ID + '?rel=0" title="Jeremy Savory" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    vw.hidden = false;
+  }
+
+  // Modal (intrusive part): after N seconds, on exit intent, or from any CTA
+  var modal = document.getElementById("modal"), started = false, shown = false, submitted = false;
+  function openModal(){
+    if (submitted) return;
+    if (!modalLoaded) { document.getElementById("formModal").src = src("popup"); modalLoaded = true; }
+    modal.classList.add("open"); shown = true;
+    fbq('trackCustom','planb_popup_open');
+  }
+  function closeModal(){ modal.classList.remove("open"); }
+  document.getElementById("closeModal").onclick = closeModal;
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+  document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); openModal(); }); });
+  // Don't pop up on someone already filling in the hero form
+  window.addEventListener("blur", function(){ setTimeout(function(){ if (document.activeElement && document.activeElement.id === "formHero") started = true; }, 0); });
+  setTimeout(function(){ if (!started && !shown) openModal(); }, CONFIG.POPUP_SECONDS * 1000);
+  document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY < 10 && !started && !shown) openModal(); });
+
+  // Sticky button once the hero form scrolls out of view
+  var sticky = document.getElementById("sticky");
+  new IntersectionObserver(function(es){ es.forEach(function(en){ sticky.classList.toggle("show", !en.isIntersecting && !submitted); }); }).observe(document.getElementById("formTop"));
+
+  // Jotform messages: resize + submission
+  window.addEventListener("message", function(e){
+    if (typeof e.origin !== "string" || e.origin.indexOf("jotform") === -1) return;
+    var d = e.data;
+    if (typeof d === "string" && d.indexOf("setHeight") === 0) {
+      var h = parseInt(d.split(":")[1], 10);
+      if (h > 300) document.querySelectorAll("#formHero").forEach(function(f){ f.style.height = (h + 20) + "px"; });
+    }
+    var done = (d && d.action === "submission-completed") || (typeof d === "string" && d.indexOf("submission-completed") !== -1);
+    if (done && !submitted) {
+      submitted = true; sticky.classList.remove("show");
+      var id = "planb-" + Date.now();
+      fbq('trackCustom', 'jotform_submit', {form: 'planb', persona: key || 'none'}, {eventID: id});
+      gtag('event', 'generate_lead', {form_name: 'planb', persona: key || 'none'});
+    }
+  });
+})();
+</script>
+<script>{const s=document.getElementById("pv");s.value=location.hash.slice(1);s.onchange=()=>{location.hash=s.value;location.reload()};}</script>
+</body>
+</html>
