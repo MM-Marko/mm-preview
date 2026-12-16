@@ -40,118 +40,131 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 if (false && CONFIG.GA4_ID) { var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA4_ID; document.head.appendChild(g); gtag('js',new Date()); gtag('config',CONFIG.GA4_ID); }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;500;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0c2239;--navy2:#0f314c;--deep:#06142a;--gold:#cba274;--ink:#f3f5f8;--mute:#aab5c3;--line:#21405f;--paper:#ffffff;--text:#16202c}
+:root{--gold:#c9a471;--gold-d:#a9844f;--navy:#06324b;--deep:#011c2b;--ink:#06324b;--paper:#fff;--grey:#f6f6f6;--line:#e5e7eb;--mute:#5a7080;--text:#06324b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
-a{color:var(--gold)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding:16px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:14px}
-header img{height:38px}
-.brand{font-weight:600;letter-spacing:.24em;font-size:13px}
-.hero{padding:34px 0 48px;background:linear-gradient(180deg,var(--navy2),var(--navy))}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
-.kicker{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
-h1{font-size:clamp(31px,4.8vw,50px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
-.sub{font-size:19px;color:#dbe2ea;margin:0 0 20px;max-width:34em}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 "PT Sans",system-ui,sans-serif}
+a{color:var(--gold-d)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:Vollkorn,Georgia,serif}
+/* header like the main site: white bar, crest + serif wordmark, office line */
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
+header .wrap{display:flex;align-items:center;gap:12px}
+header img{height:46px}
+.brand{font-family:Vollkorn,Georgia,serif;font-size:17px;letter-spacing:.04em;color:var(--navy)}
+.brand span{color:var(--gold)}
+header .phone{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);text-decoration:none}
+/* hero: dark navy like the site's hero */
+.hero{padding:44px 0 56px;background:linear-gradient(160deg,#0a3a55 0%,var(--deep) 70%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.kicker{color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;opacity:.9}
+h1{font-weight:600;font-size:clamp(32px,4.6vw,51px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px}
+.sub{font-size:18px;color:#e6edf2;margin:0 0 20px;max-width:34em}
 .ticks{list-style:none;padding:0;margin:0 0 22px}
-.ticks li{padding-left:28px;position:relative;margin:8px 0}
-.ticks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
-.cover{display:flex;gap:16px;align-items:center;margin-top:8px;color:var(--mute);font-size:14px}
-.cover img{width:110px;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.formbox{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.formbox .fhead{background:var(--gold);color:#111;font-weight:800;padding:12px 18px;font-size:15px}
-.formbox iframe{display:block;width:100%;height:600px;border:0}
-section{padding:56px 0;border-top:1px solid var(--line)}
-section.light{background:#f5f2ec;color:var(--text)}
-section.light .mute{color:#5b6573}
-h2{font-size:clamp(25px,3.3vw,35px);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
-.lead{max-width:44em;margin:0 0 26px}
+.ticks li{padding-left:28px;position:relative;margin:8px 0;color:#e6edf2}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.cover{display:flex;gap:16px;align-items:center;margin-top:8px;color:#b9c7d1;font-size:14px}
+.cover img{width:110px;border-radius:3px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+/* sections: white, gold uppercase serif titles with a short gold rule, like "WHY SAVORY AND PARTNERS?" */
+section{padding:60px 0;background:#fff}
+section.light{background:#fff}
+section+section{border-top:1px solid var(--line)}
+section h2{font-weight:400;font-size:26px;letter-spacing:.03em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;padding-bottom:14px;position:relative}
+section h2:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:2px;background:var(--gold)}
+.lead{max-width:46em;margin:14px 0 28px;color:var(--navy)}
+.mute{color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{border:1px solid #e1d9cb;border-radius:12px;padding:18px;background:#fff;color:var(--text)}
-.card .n{color:#9a7442;font-weight:800;font-size:13px;letter-spacing:.1em}
-.card b{display:block;font-size:17px;margin:4px 0 6px}
-.card p{margin:0;font-size:15px;color:#3b4552}
-.dark .card{background:var(--deep);border-color:var(--line);color:var(--ink)}
-.dark .card p{color:#c8d1dc}
-.dark .card .n{color:var(--gold)}
+.card{background:var(--grey);border:0;border-left:2px solid #d5dbe0;padding:22px 22px 22px 24px;color:var(--navy)}
+.card .n{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.card b{display:block;font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:19px;margin:6px 0 6px}
+.card p{margin:0;font-size:15px;color:#2d4f63}
+.card.cta-card{background:var(--deep);border-left-color:var(--gold);color:#fff}
+.card.cta-card b{color:var(--gold)}.card.cta-card p{color:#d6dde6}
+section.dark{background:var(--deep);color:#fff}
+section.dark h2{color:var(--gold)}
+section.dark .lead{color:#d6dde6}
+.dark .card{background:rgba(255,255,255,.04);border-left-color:var(--gold);color:#fff}
+.dark .card p{color:#d6dde6}
 table.gcc{width:100%;border-collapse:collapse;font-size:15px}
-table.gcc td{border-top:1px solid #e1d9cb;padding:12px 10px;vertical-align:top}
-table.gcc td:first-child{font-weight:700;width:150px}
+table.gcc td{border-top:1px solid var(--line);padding:14px 10px;vertical-align:top}
+table.gcc td:first-child{font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:17px;width:190px}
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.timeline .y{color:var(--gold);font-weight:800;font-size:22px}
-.stats{display:flex;gap:40px;flex-wrap:wrap;margin:10px 0 24px}
-.stats div{font-size:15px;color:var(--mute)}
-.stats b{display:block;color:var(--gold);font-size:34px;font-weight:800;line-height:1.1}
-details{border-bottom:1px solid #e1d9cb;padding:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px}
-details p{margin:10px 0 0;color:#3b4552}
-.cta{display:inline-block;background:var(--gold);color:#111;font-weight:800;padding:16px 26px;border-radius:10px;text-decoration:none;font-size:18px;border:0;cursor:pointer;text-align:center}
-.cta.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
-.cta.wa{background:#25d366;color:#08311a}
-footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(6,20,42,.96);border-top:1px solid var(--line);padding:12px 16px;display:none;z-index:40;justify-content:center}
+.timeline .y{font-family:Vollkorn,Georgia,serif;color:var(--gold);font-weight:600;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0}
+.stats div{background:var(--grey);border-left:2px solid #d5dbe0;padding:20px 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.stats b{display:block;font-family:Vollkorn,Georgia,serif;font-weight:600;color:var(--navy);font-size:30px;letter-spacing:0;text-transform:none;margin-top:6px}
+.about{max-width:46em}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:19px}
+details p{margin:10px 0 0;color:#2d4f63}
+.cta{display:inline-block;background:var(--gold);color:#fff;font-family:Vollkorn,Georgia,serif;font-weight:500;font-size:18px;padding:12px 32px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.cta:hover{background:var(--gold-d)}
+.cta.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.cta.wa{background:#219653;color:#fff}
+footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(1,28,43,.97);padding:12px 16px;display:none;z-index:40;justify-content:center}
 .sticky.show{display:flex}
 .sticky .cta{width:100%;max-width:520px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(1,28,43,.85);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-.modal .box{background:#fff;border-radius:14px;width:100%;max-width:560px;max-height:94vh;overflow:hidden;position:relative}
-.modal .mhead{background:var(--gold);color:#111;padding:14px 48px 14px 18px;font-weight:800}
-.modal .mhead small{display:block;font-weight:500}
-.modal iframe{display:block;width:100%;height:min(620px,80vh);border:0}
-.modal .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#111}
+.modal .box{background:#fff;border-radius:6px;width:100%;max-width:560px;max-height:94vh;overflow:hidden;position:relative}
+.modal .mhead{background:var(--deep);color:#fff;padding:16px 48px 16px 20px;font-family:Vollkorn,Georgia,serif;font-size:20px;font-weight:600}
+.modal .mhead small{display:block;font-family:"PT Sans",sans-serif;font-weight:400;font-size:14px;color:#d6dde6}
+.modal .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#fff}
+.modal .mbody{max-height:84vh;overflow:auto}
 /* result view */
-#result{display:none;padding:40px 0 60px}
-.scorebox{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:28px}
-.dial{width:200px;height:200px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:10px solid var(--gold)}
-.dial b{font-size:64px;line-height:1}
-.dial span{color:var(--mute)}
-.level{font-weight:800;font-size:28px;margin:0 0 6px}
+#result{display:none;padding:44px 0 60px;background:var(--deep);color:#fff}
+#result .kicker{color:var(--gold)}
+.scorebox{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;background:rgba(255,255,255,.04);border-left:2px solid var(--gold);padding:28px}
+.dial{width:200px;height:200px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid var(--gold)}
+.dial b{font-family:Vollkorn,Georgia,serif;font-size:66px;line-height:1;font-weight:600}
+.dial span{color:#b9c7d1}
+.level{font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:30px;margin:0 0 6px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.risks{margin-top:30px}
+.risks{margin-top:34px}
+.risks h2{font-weight:400;font-size:26px;letter-spacing:.03em;text-transform:uppercase;color:var(--gold)}
 .risks .card{margin-bottom:12px}
-@media(max-width:860px){
- .hero .wrap,.scorebox{grid-template-columns:1fr}
- .grid,.grid3,.timeline{grid-template-columns:1fr 1fr}
- .hero{padding-top:20px}
- .sub{font-size:17px}
- .dial{margin:0 auto}
-}
-@media(max-width:520px){.grid,.grid3,.timeline{grid-template-columns:1fr}}
-
-/* self-check */
-.quiz{background:var(--paper);color:var(--text);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.quiz .qhead{background:var(--gold);color:#111;font-weight:800;padding:12px 18px;font-size:15px;display:flex;justify-content:space-between}
-.quiz .bar{height:5px;background:#eee}.quiz .bar i{display:block;height:5px;background:var(--navy);width:0;transition:width .25s}
-.quiz .step{padding:24px 22px 26px;min-height:330px}
-.quiz .qn{color:#9a7442;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
-.quiz .qt{font-size:22px;font-weight:700;line-height:1.3;margin:0 0 20px}
+/* self-check card, styled like the site's enquiry form */
+.quiz{background:#fff;color:var(--navy);border-radius:4px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.quiz .qhead{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:baseline}
+.quiz .qhead span:first-child{font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:21px;color:var(--gold)}
+.quiz .qhead span:last-child{font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.quiz .bar{height:2px;background:var(--line);margin:14px 24px 0}.quiz .bar i{display:block;height:2px;background:var(--gold);width:0;transition:width .25s}
+.quiz .step{padding:22px 24px 26px;min-height:320px}
+.quiz .qn{color:var(--mute);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
+.quiz .qt{font-family:Vollkorn,Georgia,serif;font-size:23px;font-weight:600;line-height:1.3;margin:0 0 20px}
 .quiz .opts{display:grid;gap:10px}
 .quiz .opts.two{grid-template-columns:1fr 1fr}
-.quiz .opt{border:2px solid #d9d2c4;background:#fff;border-radius:10px;padding:14px 16px;font:600 17px Inter,sans-serif;text-align:left;cursor:pointer;color:var(--text)}
-.quiz .opt:hover{border-color:var(--navy)}
-.quiz .opts.two .opt{text-align:center;font-size:19px;padding:18px}
-.quiz select,.quiz input[type=text]{width:100%;padding:14px;border:2px solid #d9d2c4;border-radius:10px;font:16px Inter,sans-serif}
-.quiz .note{font-size:13px;color:#5b6573;margin:12px 0 0}
-.quiz .back{background:none;border:0;color:#5b6573;cursor:pointer;margin-top:16px;font:14px Inter,sans-serif;padding:0}
+.quiz .opt{border:1px solid #cfd6dc;background:#fff;border-radius:4px;padding:13px 16px;font:16px "PT Sans",sans-serif;text-align:left;cursor:pointer;color:var(--navy)}
+.quiz .opt:hover{border-color:var(--gold);background:#fbf8f3}
+.quiz .opts.two .opt{text-align:center;font-family:Vollkorn,Georgia,serif;font-size:20px;padding:16px}
+.quiz select,.quiz input[type=text]{width:100%;padding:12px;border:1px solid #cfd6dc;border-radius:4px;font:16px "PT Sans",sans-serif}
+.quiz .note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.quiz .back{background:none;border:0;color:var(--mute);cursor:pointer;margin-top:16px;font:14px "PT Sans",sans-serif;padding:0}
 .quiz .next{margin-top:14px;width:100%}
-.gate h3{font-size:24px;margin:0 0 6px}
-.gate .locked{display:flex;align-items:center;gap:14px;background:#f5f2ec;border-radius:10px;padding:12px 14px;margin:0 0 16px}
-.gate .locked b{font-size:34px;filter:blur(7px);user-select:none}
+.gate .locked{display:flex;align-items:center;gap:14px;background:var(--grey);border-left:2px solid var(--gold);padding:12px 14px;margin:0 0 16px}
+.gate .locked b{font-family:Vollkorn,Georgia,serif;font-size:34px;filter:blur(7px);user-select:none}
 #sfForm{min-height:120px}
-.preview{border:2px dashed #c0392b;border-radius:10px;padding:14px}
+.preview{border:2px dashed #c0392b;border-radius:4px;padding:14px}
 .preview .warn{color:#c0392b;font-size:12px;font-weight:700;margin:0 0 10px}
-.preview input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin:0 0 8px;font:16px Inter,sans-serif}
-.modal .box{background:#fff}
-.modal .mbody{max-height:84vh;overflow:auto}
+.preview input{width:100%;padding:11px;border:1px solid #cfd6dc;border-radius:4px;margin:0 0 8px;font:16px "PT Sans",sans-serif}
+@media(max-width:860px){
+ .hero .wrap,.scorebox{grid-template-columns:1fr}
+ .grid,.grid3,.timeline,.stats{grid-template-columns:1fr 1fr}
+ .hero{padding-top:24px}
+ .sub{font-size:17px}
+ .ticks,.cover{display:none}
+ .dial{margin:0 auto}
+ header .phone{display:none}
+}
+@media(max-width:520px){.grid,.grid3,.timeline,.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="logo.png" alt=""><div class="brand">SAVORY &amp; PARTNERS</div></div></header>
+<header><div class="wrap"><img src="logo.png" alt="Savory &amp; Partners crest"><div class="brand">SAVORY <span>&amp;</span> PARTNERS</div><a class="phone" href="tel:+97144301717">Office: +971 (0) 4 430 17 17</a></div></header>
 
 <!-- ============ RESULT VIEW (shown after the Salesforce form succeeds) ============ -->
 <div id="result"><div class="wrap">
@@ -162,7 +175,7 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
       <p class="level" id="rLevel">Low</p>
       <p id="rText"></p>
       <div class="actions" id="rActions"></div>
-      <p id="rNote" style="color:var(--mute);font-size:14px;margin-top:14px"></p>
+      <p id="rNote" style="color:#b9c7d1;font-size:15px;margin-top:14px"></p>
     </div>
   </div>
   <div class="risks" id="rRisks"></div>
@@ -172,8 +185,8 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
 <div id="landing">
 <div class="hero"><div class="wrap">
   <div>
-    <p class="kicker">Free self-check · 2 minutes</p>
-    <h1 id="headline">How much of your family's future rests on one country?</h1>
+    <p class="kicker">Savory &amp; Partners · GCC Mobility Risk Audit 2026</p>
+    <h1 id="headline">How Much of Your Family's Future Rests on One Country?</h1>
     <p class="sub" id="subline">The Gulf is one of the best places to live and build a business. But years of residence don't give a permanent right to stay. Answer 7 yes/no questions and see your score.</p>
     <ul class="ticks">
       <li>Your score out of 7, and what each "yes" means for your family</li>
@@ -184,7 +197,7 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
   </div>
   <div id="formTop"><div id="quizHome">
     <div class="quiz" id="quiz">
-      <div class="qhead"><span>GCC Mobility Risk self-check</span><span id="qCount">1 / 12</span></div>
+      <div class="qhead"><span>Mobility risk self-check</span><span id="qCount">1 / 12</span></div>
       <div class="bar"><i id="qBar"></i></div>
       <div class="step" id="qStep"></div>
     </div>
@@ -201,11 +214,11 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
     <div class="card"><span class="n">05</span><b>Visa friction</b><p>GCC residence doesn't remove the need for UK, Schengen or US visas: appointments, paperwork, uncertain outcomes.</p></div>
     <div class="card"><span class="n">06</span><b>Wealth that can't move quickly</b><p>Gulf property holds value, but selling or refinancing takes time. Relocation needs funds you can reach fast.</p></div>
     <div class="card"><span class="n">07</span><b>All capital in one country</b><p>Accounts, property and companies in one place answer to one set of policies and markets.</p></div>
-    <div class="card" style="background:var(--navy);color:#fff;border-color:var(--navy)"><b style="color:var(--gold)">What's your score?</b><p style="color:#d6dde6">Two minutes. Your score shows as soon as you finish.</p><p style="margin-top:12px"><a class="cta" href="#formTop" data-open style="padding:10px 16px;font-size:15px">Start the self-check</a></p></div>
+    <div class="card cta-card"><b>What's your score?</b><p>Two minutes. Your score shows as soon as you finish.</p><p style="margin-top:14px"><a class="cta" href="#formTop" data-open style="padding:10px 18px;font-size:16px">Start the self-check</a></p></div>
   </div>
 </div></section>
 
-<section class="light" style="border-top:1px solid #e1d9cb"><div class="wrap">
+<section class="light"><div class="wrap">
   <h2>Long-term visas are still not citizenship</h2>
   <p class="lead mute">What each GCC country offers expatriate families today, from the report.</p>
   <table class="gcc">
@@ -220,10 +233,10 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
 
 <section class="dark"><div class="wrap">
   <h2>Some doors have already closed</h2>
-  <p class="lead" style="color:#c8d1dc">Investment routes that were open a few years ago are gone, and the same programmes cost more each year. Early movers lock in the terms.</p>
+  <p class="lead">Investment routes that were open a few years ago are gone, and the same programs cost more each year. Early movers lock in the terms.</p>
   <div class="timeline">
     <div class="card"><span class="y">2022</span><p>UK investor visa closed. Bulgaria and Montenegro passport schemes ended.</p></div>
-    <div class="card"><span class="y">2023</span><p>Portugal's property route and Ireland's investor programme closed.</p></div>
+    <div class="card"><span class="y">2023</span><p>Portugal's property route and Ireland's investor program closed.</p></div>
     <div class="card"><span class="y">2025</span><p>Spain's Golden Visa closed. Malta citizenship now by merit only.</p></div>
     <div class="card"><span class="y">+100%</span><p>Caribbean citizenship minimum: from US$100k to US$200k.</p></div>
   </div>
@@ -231,22 +244,22 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
 </div></section>
 
 <section><div class="wrap">
-  <h2>Why Savory &amp; Partners</h2>
+  <h2>Why Savory and Partners?</h2>
   <div class="stats">
-    <div><b>12,000+</b>applications processed</div>
-    <div><b>15+</b>years in investment migration</div>
-    <div><b>8</b>government licences</div>
-    <div><b>4.8 ★</b>Trustpilot, 191 reviews</div>
+    <div>Clients approved<b>12,000+</b></div>
+    <div>Proven expertise<b>15+ Years</b></div>
+    <div>Languages spoken<b>21</b></div>
+    <div>Offices<b>8</b></div>
   </div>
-  <p style="max-width:44em;color:#c8d1dc">Offices in Dubai, Riyadh, Doha, London, Lisbon and six more cities. A senior adviser goes through your score with you and shows which route, or mix of routes, closes your gaps. No obligation.</p>
+  <p class="about">Savory &amp; Partners is a family-owned British firm trusted by governments, with offices in Dubai, Riyadh and Doha. We guide families through citizenship and residency by investment so they can protect their assets, preserve their wealth and build a legacy that lasts. A senior adviser goes through your score with you and shows which route, or mix of routes, closes your gaps. No obligation.</p>
 </div></section>
 
 <section class="light"><div class="wrap">
-  <h2>Questions</h2>
-  <details><summary>Why do you ask for my details before the score?</summary><p>Your score comes with the full 14-page report, which we email to you. Your details also let an adviser look at your answers if you'd like a 15-minute review. We don't share them with anyone.</p></details>
+  <h2>Your questions</h2>
+  <details><summary>Why do you ask for my details before the score?</summary><p>Your score comes with the full 14-page report and a short call from a senior adviser, who explains what your answers mean for your family. We don't share your details with anyone.</p></details>
   <details><summary>Why do you ask about budget?</summary><p>Every residency and citizenship route has a minimum investment. Knowing your range means we only show you routes you can actually use.</p></details>
   <details><summary>Does a high score mean I should leave the Gulf?</summary><p>No. A second residence or passport is a back-up, not a reason to leave. Many Gulf-based families hold one and keep living exactly where they are.</p></details>
-  <details><summary>Is the 15-minute review a sales call?</summary><p>It's a review of your score with a senior adviser. You get a shortlist of routes and an indicative cost and timeline. If you want our help after that, we'll explain how it works.</p></details>
+  <details><summary>Is the call with an adviser a sales call?</summary><p>It's a review of your score with a senior adviser, usually about 15 minutes. You get a shortlist of routes and an indicative cost and timeline. If you want our help after that, we'll explain how it works.</p></details>
   <p style="margin-top:28px"><a class="cta" href="#formTop" data-open>Take the 2-minute self-check</a></p>
 </div></section>
 </div>
@@ -273,12 +286,12 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
 
   /* ---------- persona headlines ---------- */
   var P = {
-    sponsor:  {h:"Your visa follows your job. Does your family's?", s:"If your residence comes through one employer or sponsor, so does your spouse's and your children's. Two minutes, 7 yes/no questions: see how much rests on one sponsor."},
-    renewal:  {h:"Years of residence aren't a right to stay", s:"A Gulf visa, even a 10-year one, is a renewable permit, not citizenship. Check how exposed your family is, and what a permanent second option would take."},
-    kids:     {h:"A child on your sponsorship turns 18 soon?", s:"A child's residence can change with age, university or a first job, and the passport they hold decides where they can study. Plan it before the move, not after."},
-    travel:   {h:"Your life is in the Gulf. Your visa queue isn't.", s:"GCC residence doesn't remove UK, Schengen or US visa requirements. The passport does. See your score, and which passports remove the queue."},
-    founder:  {h:"Company, visa, property: all in one country?", s:"When your company sponsors your visa and holds your assets, one licence renewal links everything. See how exposed your structure is in 2 minutes."},
-    wealth:   {h:"Diversified assets. One country.", s:"Property, a company, several currencies, but one jurisdiction. Could you move your family's money in three months? Take the 2-minute self-check."}
+    sponsor:  {h:"Your Visa Follows Your Job. Does Your Family's?", s:"If your residence comes through one employer or sponsor, so does your spouse's and your children's. Two minutes, 7 yes/no questions: see how much rests on one sponsor."},
+    renewal:  {h:"Years of Residence Aren't a Right to Stay", s:"A Gulf visa, even a 10-year one, is a renewable permit, not citizenship. Check how exposed your family is, and what a permanent second option would take."},
+    kids:     {h:"A Child on Your Sponsorship Turns 18 Soon?", s:"A child's residence can change with age, university or a first job, and the passport they hold decides where they can study. Plan it before the move, not after."},
+    travel:   {h:"Your Life Is in the Gulf. Your Visa Queue Isn't.", s:"GCC residence doesn't remove UK, Schengen or US visa requirements. The passport does. See your score, and which passports remove the queue."},
+    founder:  {h:"Company, Visa, Property: All in One Country?", s:"When your company sponsors your visa and holds your assets, one licence renewal links everything. See how exposed your structure is in 2 minutes."},
+    wealth:   {h:"Diversified Assets. One Country.", s:"Property, a company, several currencies, but one jurisdiction. Could you move your family's money in three months? Take the 2-minute self-check."}
   };
   if (P[persona]) { document.getElementById("headline").textContent = P[persona].h; document.getElementById("subline").textContent = P[persona].s; }
 
@@ -437,7 +450,7 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
       ["All capital in one country","Accounts, property and companies in one place leave your wealth exposed to one set of policies and markets."]
     ];
     var out = "";
-    R.forEach(function(r,i){ if (S.ans[i] === "Yes") out += '<div class="card" style="background:var(--deep);border-color:var(--line);color:var(--ink)"><span class="n" style="color:var(--gold)">YOUR "YES" ON QUESTION ' + (i+1) + '</span><b>' + r[0] + '</b><p style="color:#c8d1dc">' + r[1] + '</p></div>'; });
+    R.forEach(function(r,i){ if (S.ans[i] === "Yes") out += '<div class="card" style="background:rgba(255,255,255,.04);border-left-color:var(--gold);color:#fff"><span class="n" style="color:var(--gold)">Your "yes" on question ' + (i+1) + '</span><b>' + r[0] + '</b><p style="color:#d6dde6">' + r[1] + '</p></div>'; });
     if (out) document.getElementById("rRisks").innerHTML = '<h2>What your answers mean</h2>' + out;
 
     fbq('trackCustom', 'gcc_audit_submit', {lead_score: gr, risk_score: sc, persona: persona || 'none'}, {eventID: sid});
