@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GCC Mobility Risk Audit 2026 | Savory &amp; Partners</title>
+<meta name="description" content="A 2-minute self-check for Gulf-based families: 7 yes/no questions, your risk score, and the full GCC Mobility Risk Audit 2026 report.">
+<meta name="robots" content="noindex">
+<script>
+/* ====== SETTINGS ====== */
+var CONFIG = {
+  PIXEL_ID: "390803777935080",      // S&P's Meta pixel (dataset "S&P's Pixel")
+  // Tracking only runs on these hosts, so preview copies and test servers never send data.
+  // To test on a staging host, open the page with ?track=1.
+  LIVE_HOSTS: ["savoryandpartners.com", "www.savoryandpartners.com"],
+  // true if the site's GTM already loads S&P's pixel on this page: the page then skips its own
+  // pixel code and PageView (no duplicates) but still sends its events to the same pixel.
+  PIXEL_LOADED_BY_GTM: false,
+  GA4_ID: "",                       // leave "" when the site's GTM loads GA4
+  WHATSAPP: "9718007879",           // same number as in the PDF
+  PHONE: "+97144301717",            // Dubai office, as in the PDF
+  PDF_URL: "/gcc-audit/GCC-Mobility-Risk-Audit-2026.pdf",
+  POPUP_SECONDS: 15,
+  // Salesforce form: Nayan puts S&P's Marketing Form inside <div id="sfForm"> and sets this to true.
+  // While false, a red PREVIEW form stands in so the page can be tested end to end.
+  SF_FORM_READY: false,
+  // Also send Meta's standard Lead event on submit. Leave false if the site's GTM already sends Lead
+  // when the Salesforce form succeeds (otherwise leads are counted twice).
+  SEND_STANDARD_LEAD: false,
+  // Hidden fields on the Salesforce form, by their HTML name. The page writes these before submit.
+  FIELDS: {
+    summary:   "gcc_summary__c",     // one line with everything; fallback if only a Description field exists
+    score:     "gcc_risk_score__c",
+    grade:     "gcc_lead_grade__c",
+    answers:   "gcc_answers__c",
+    passport:  "gcc_passport__c",
+    residence: "gcc_residence__c",
+    family:    "gcc_family__c",
+    budget:    "gcc_budget__c",
+    timeline:  "gcc_timeline__c",
+    persona:   "gcc_persona__c",
+    utm_source:   "gcc_utm_source__c",    // ad source (all five can be left out if the form already has UTM fields)
+    utm_medium:   "gcc_utm_medium__c",
+    utm_campaign: "gcc_utm_campaign__c",
+    utm_content:  "gcc_utm_content__c",  // = the ad name, e.g. travel-question
+    fbclid:       "gcc_fbclid__c"
+  }
+};
+</script>
+<!-- Meta pixel -->
+<script>
+var TRACK = CONFIG.LIVE_HOSTS.indexOf(location.hostname) > -1 || /[?&]track=1/.test(location.search);
+if (!TRACK) { window.fbq = window.fbq || function(){}; console.info("GCC audit: tracking off on " + location.hostname); }
+else if (!CONFIG.PIXEL_LOADED_BY_GTM) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', CONFIG.PIXEL_ID); fbq('track', 'PageView');
+}
+// Every page event goes to S&P's pixel only (trackSingle), even if GTM loads other pixels too.
+function px(name, params, opts){ if (!TRACK) return; try { fbq('trackSingleCustom', CONFIG.PIXEL_ID, name, params || {}, opts || {}); } catch(e){} }
+function pxStd(name, params, opts){ if (!TRACK) return; try { fbq('trackSingle', CONFIG.PIXEL_ID, name, params || {}, opts || {}); } catch(e){} }
+// Ad source: keep UTMs and fbclid for the whole visit, so they reach Salesforce even after the pop-up.
+var SRC = (function(){
+  var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"], q = new URLSearchParams(location.search), o = {};
+  try { o = JSON.parse(sessionStorage.getItem("gcc_src") || "{}"); } catch(e){}
+  keys.forEach(function(k){ if (q.get(k)) o[k] = q.get(k); });
+  try { sessionStorage.setItem("gcc_src", JSON.stringify(o)); } catch(e){}
+  return o;
+})();
+</script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if (TRACK && CONFIG.GA4_ID) { var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA4_ID; document.head.appendChild(g); gtag('js',new Date()); gtag('config',CONFIG.GA4_ID); }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;500;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a471;--gold-d:#a9844f;--navy:#06324b;--deep:#011c2b;--ink:#06324b;--paper:#fff;--grey:#f6f6f6;--line:#e5e7eb;--mute:#5a7080;--text:#06324b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 "PT Sans",system-ui,sans-serif}
+a{color:var(--gold-d)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:Vollkorn,Georgia,serif}
+/* header like the main site: white bar, crest + serif wordmark, office line */
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
+header .wrap{display:flex;align-items:center;gap:12px}
+header img{height:46px}
+.brand{font-family:Vollkorn,Georgia,serif;font-size:17px;letter-spacing:.04em;color:var(--navy)}
+.brand span{color:var(--gold)}
+header .phone{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);text-decoration:none}
+/* hero: dark navy like the site's hero */
+.hero{padding:44px 0 56px;background:linear-gradient(160deg,#0a3a55 0%,var(--deep) 70%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.kicker{color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;opacity:.9}
+h1{font-weight:600;font-size:clamp(32px,4.6vw,51px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px}
+.sub{font-size:18px;color:#e6edf2;margin:0 0 20px;max-width:34em}
+.ticks{list-style:none;padding:0;margin:0 0 22px}
+.ticks li{padding-left:28px;position:relative;margin:8px 0;color:#e6edf2}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.cover{display:flex;gap:16px;align-items:center;margin-top:8px;color:#b9c7d1;font-size:14px}
+.cover img{width:110px;border-radius:3px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+/* sections: white, gold uppercase serif titles with a short gold rule, like "WHY SAVORY AND PARTNERS?" */
+section{padding:60px 0;background:#fff}
+section.light{background:#fff}
+section+section{border-top:1px solid var(--line)}
+section h2{font-weight:400;font-size:26px;letter-spacing:.03em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;padding-bottom:14px;position:relative}
+section h2:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:2px;background:var(--gold)}
+.lead{max-width:46em;margin:14px 0 28px;color:var(--navy)}
+.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--grey);border:0;border-left:2px solid #d5dbe0;padding:22px 22px 22px 24px;color:var(--navy)}
+.card .n{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.card b{display:block;font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:19px;margin:6px 0 6px}
+.card p{margin:0;font-size:15px;color:#2d4f63}
+.card.cta-card{background:var(--deep);border-left-color:var(--gold);color:#fff}
+.card.cta-card b{color:var(--gold)}.card.cta-card p{color:#d6dde6}
+section.dark{background:var(--deep);color:#fff}
+section.dark h2{color:var(--gold)}
+section.dark .lead{color:#d6dde6}
+.dark .card{background:rgba(255,255,255,.04);border-left-color:var(--gold);color:#fff}
+.dark .card p{color:#d6dde6}
+table.gcc{width:100%;border-collapse:collapse;font-size:15px}
+table.gcc td{border-top:1px solid var(--line);padding:14px 10px;vertical-align:top}
+table.gcc td:first-child{font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:17px;width:190px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.timeline .y{font-family:Vollkorn,Georgia,serif;color:var(--gold);font-weight:600;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0}
+.stats div{background:var(--grey);border-left:2px solid #d5dbe0;padding:20px 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.stats b{display:block;font-family:Vollkorn,Georgia,serif;font-weight:600;color:var(--navy);font-size:30px;letter-spacing:0;text-transform:none;margin-top:6px}
+.about{max-width:46em}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:19px}
+details p{margin:10px 0 0;color:#2d4f63}
+.cta{display:inline-block;background:var(--gold);color:#fff;font-family:Vollkorn,Georgia,serif;font-weight:500;font-size:18px;padding:12px 32px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.cta:hover{background:var(--gold-d)}
+.cta.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.cta.wa{background:#219653;color:#fff}
+footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(1,28,43,.97);padding:12px 16px;display:none;z-index:40;justify-content:center}
+.sticky.show{display:flex}
+.sticky .cta{width:100%;max-width:520px}
+.modal{position:fixed;inset:0;background:rgba(1,28,43,.85);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:6px;width:100%;max-width:560px;max-height:94vh;overflow:hidden;position:relative}
+.modal .mhead{background:var(--deep);color:#fff;padding:16px 48px 16px 20px;font-family:Vollkorn,Georgia,serif;font-size:20px;font-weight:600}
+.modal .mhead small{display:block;font-family:"PT Sans",sans-serif;font-weight:400;font-size:14px;color:#d6dde6}
+.modal .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#fff}
+.modal .mbody{max-height:84vh;overflow:auto}
+/* result view */
+#result{display:none;padding:44px 0 60px;background:var(--deep);color:#fff}
+#result .kicker{color:var(--gold)}
+.scorebox{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;background:rgba(255,255,255,.04);border-left:2px solid var(--gold);padding:28px}
+.dial{width:200px;height:200px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid var(--gold)}
+.dial b{font-family:Vollkorn,Georgia,serif;font-size:66px;line-height:1;font-weight:600}
+.dial span{color:#b9c7d1}
+.level{font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:30px;margin:0 0 6px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.risks{margin-top:34px}
+.risks h2{font-weight:400;font-size:26px;letter-spacing:.03em;text-transform:uppercase;color:var(--gold)}
+.risks .card{margin-bottom:12px}
+/* self-check card, styled like the site's enquiry form */
+.quiz{background:#fff;color:var(--navy);border-radius:4px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.quiz .qhead{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:baseline}
+.quiz .qhead span:first-child{font-family:Vollkorn,Georgia,serif;font-weight:600;font-size:21px;color:var(--gold)}
+.quiz .qhead span:last-child{font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.quiz .bar{height:2px;background:var(--line);margin:14px 24px 0}.quiz .bar i{display:block;height:2px;background:var(--gold);width:0;transition:width .25s}
+.quiz .step{padding:22px 24px 26px;min-height:320px}
+.quiz .qn{color:var(--mute);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
+.quiz .qt{font-family:Vollkorn,Georgia,serif;font-size:23px;font-weight:600;line-height:1.3;margin:0 0 20px}
+.quiz .opts{display:grid;gap:10px}
+.quiz .opts.two{grid-template-columns:1fr 1fr}
+.quiz .opt{border:1px solid #cfd6dc;background:#fff;border-radius:4px;padding:13px 16px;font:16px "PT Sans",sans-serif;text-align:left;cursor:pointer;color:var(--navy)}
+.quiz .opt:hover{border-color:var(--gold);background:#fbf8f3}
+.quiz .opts.two .opt{text-align:center;font-family:Vollkorn,Georgia,serif;font-size:20px;padding:16px}
+.quiz select,.quiz input[type=text]{width:100%;padding:12px;border:1px solid #cfd6dc;border-radius:4px;font:16px "PT Sans",sans-serif}
+.quiz .note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.quiz .back{background:none;border:0;color:var(--mute);cursor:pointer;margin-top:16px;font:14px "PT Sans",sans-serif;padding:0}
+.quiz .next{margin-top:14px;width:100%}
+.gate .locked{display:flex;align-items:center;gap:14px;background:var(--grey);border-left:2px solid var(--gold);padding:12px 14px;margin:0 0 16px}
+.gate .locked b{font-family:Vollkorn,Georgia,serif;font-size:34px;filter:blur(7px);user-select:none}
+#sfForm{min-height:120px}
+.preview{border:2px dashed #c0392b;border-radius:4px;padding:14px}
+.preview .warn{color:#c0392b;font-size:12px;font-weight:700;margin:0 0 10px}
+.preview input{width:100%;padding:11px;border:1px solid #cfd6dc;border-radius:4px;margin:0 0 8px;font:16px "PT Sans",sans-serif}
+@media(max-width:860px){
+ .hero .wrap,.scorebox{grid-template-columns:1fr}
+ .grid,.grid3,.timeline,.stats{grid-template-columns:1fr 1fr}
+ .hero{padding-top:24px}
+ .sub{font-size:17px}
+ .ticks,.cover{display:none}
+ .dial{margin:0 auto}
+ header .phone{display:none}
+}
+@media(max-width:520px){.grid,.grid3,.timeline,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt="Savory &amp; Partners crest"><div class="brand">SAVORY <span>&amp;</span> PARTNERS</div><a class="phone" id="hdrCall" href="tel:+97144301717">Office: +971 (0) 4 430 17 17</a></div></header>
+
+<!-- ============ RESULT VIEW (shown after the Salesforce form succeeds) ============ -->
+<div id="result"><div class="wrap">
+  <p class="kicker">Your mobility risk score</p>
+  <div class="scorebox">
+    <div class="dial"><b id="rScore">0</b><span>of 7</span></div>
+    <div>
+      <p class="level" id="rLevel">Low</p>
+      <p id="rText"></p>
+      <div class="actions" id="rActions"></div>
+      <p id="rNote" style="color:#b9c7d1;font-size:15px;margin-top:14px"></p>
+    </div>
+  </div>
+  <div class="risks" id="rRisks"></div>
+</div></div>
+
+<!-- ============ LANDING VIEW ============ -->
+<div id="landing">
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Savory &amp; Partners · GCC Mobility Risk Audit 2026</p>
+    <h1 id="headline">How Much of Your Family's Future Rests on One Country?</h1>
+    <p class="sub" id="subline">The Gulf is one of the best places to live and build a business. Many families here add a second residence or passport, not to leave, but so their plans never rest on a single country. Answer 7 yes/no questions and see your score.</p>
+    <ul class="ticks">
+      <li>Your score out of 7, and what each "yes" means for your family</li>
+      <li>The full GCC Mobility Risk Audit 2026: 14 pages, every GCC country's rules</li>
+      <li>Residency and citizenship routes with minimum costs and timelines</li>
+    </ul>
+    <div class="cover"><img src="report-cover.jpg" alt="GCC Mobility Risk Audit 2026 report cover"><span>For Gulf-based executives, entrepreneurs and family offices. Written by our business intelligence team, December 2026.</span></div>
+  </div>
+  <div id="formTop"><div id="quizHome">
+    <div class="quiz" id="quiz">
+      <div class="qhead"><span>Mobility risk self-check</span><span id="qCount">1 / 12</span></div>
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="step" id="qStep"></div>
+    </div>
+  </div></div>
+</div></div>
+<section class="light"><div class="wrap">
+  <h2>Seven questions about your own plans</h2>
+  <p class="lead mute">Each "yes" marks a part of your family's setup that rests on one place. Each is easiest to plan while life is going well.</p>
+  <div class="grid">
+    <div class="card"><span class="n">01</span><b>One home base</b><p>If your family's only right of residence is in one country, a second option gives you choice whenever you need it: for study, work, health or family.</p></div>
+    <div class="card"><span class="n">02</span><b>One sponsor</b><p>When your visa comes through one employer or company, your family's plans follow that one relationship. A second residence keeps options open through any career move.</p></div>
+    <div class="card"><span class="n">03</span><b>Renewable status</b><p>Most residence routes, here and abroad, are renewable permits. A permanent residence or second citizenship elsewhere adds a status that never needs renewing.</p></div>
+    <div class="card"><span class="n">04</span><b>Your children's next step</b><p>As children turn 18 or leave for university, their own residence and passport start to shape their choices. Planning early gives them more of them.</p></div>
+    <div class="card"><span class="n">05</span><b>Visa queues</b><p>UK, Schengen and US visas depend on the passport you hold, wherever you live. The right second passport removes the appointments and paperwork.</p></div>
+    <div class="card"><span class="n">06</span><b>Funds you can reach</b><p>Property and business assets take time to sell or refinance anywhere. Keeping part of your wealth reachable in a second jurisdiction gives you flexibility.</p></div>
+    <div class="card"><span class="n">07</span><b>One jurisdiction</b><p>Accounts, property and companies in one place follow one set of rules and one market. Spreading them is standard wealth planning.</p></div>
+    <div class="card cta-card"><b>What's your score?</b><p>Two minutes. Your score shows as soon as you finish.</p><p style="margin-top:14px"><a class="cta" href="#formTop" data-open style="padding:10px 18px;font-size:16px">Start the self-check</a></p></div>
+  </div>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <h2>Keep your Gulf base. Add a second one.</h2>
+  <p class="lead mute">A second residence or citizenship doesn't replace your life here. It adds what a single country, any country, can't give on its own.</p>
+  <div class="grid">
+    <div class="card"><b>Global mobility</b><p>Visa-free or visa-on-arrival access to major business and travel hubs, including the UK and the Schengen area.</p></div>
+    <div class="card"><b>Continuity</b><p>A legal, ready-to-use option to move the family and its money if your plans change.</p></div>
+    <div class="card"><b>Education</b><p>Possible access to local tuition fees and simpler study routes for your children, depending on country and institution.</p></div>
+    <div class="card"><b>Wealth protection</b><p>Bank accounts, assets and companies held in more than one country.</p></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2>Some doors have already closed</h2>
+  <p class="lead">Investment routes that were open a few years ago are gone, and the same programs cost more each year. Early movers lock in the terms.</p>
+  <div class="timeline">
+    <div class="card"><span class="y">2022</span><p>UK investor visa closed. Bulgaria and Montenegro passport schemes ended.</p></div>
+    <div class="card"><span class="y">2023</span><p>Portugal's property route and Ireland's investor program closed.</p></div>
+    <div class="card"><span class="y">2025</span><p>Spain's Golden Visa closed. Malta citizenship now by merit only.</p></div>
+    <div class="card"><span class="y">+100%</span><p>Caribbean citizenship minimum: from US$100k to US$200k.</p></div>
+  </div>
+  <p style="margin-top:26px"><a class="cta" href="#formTop" data-open>Check my score</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Why Savory and Partners?</h2>
+  <div class="stats">
+    <div>Clients approved<b>12,000+</b></div>
+    <div>Proven expertise<b>15+ Years</b></div>
+    <div>Languages spoken<b>21</b></div>
+    <div>Offices<b>8</b></div>
+  </div>
+  <p class="about">Savory &amp; Partners is a family-owned British firm trusted by governments, with offices in Dubai, Riyadh and Doha. We guide families through citizenship and residency by investment so they can protect their assets, preserve their wealth and build a legacy that lasts. A senior adviser goes through your score with you and shows which route, or mix of routes, closes your gaps. No obligation.</p>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <h2>Your questions</h2>
+  <details><summary>Why do you ask for my details before the score?</summary><p>Your score comes with the full 14-page report and a short call from a senior adviser, who explains what your answers mean for your family. We don't share your details with anyone.</p></details>
+  <details><summary>Why do you ask about budget?</summary><p>Every residency and citizenship route has a minimum investment. Knowing your range means we only show you routes you can actually use.</p></details>
+  <details><summary>Does a high score mean I should leave the Gulf?</summary><p>No. A second residence or passport is a back-up, not a reason to leave. Many Gulf-based families hold one and keep living exactly where they are.</p></details>
+  <details><summary>Is the call with an adviser a sales call?</summary><p>It's a review of your score with a senior adviser, usually about 15 minutes. You get a shortlist of routes and an indicative cost and timeline. If you want our help after that, we'll explain how it works.</p></details>
+  <p style="margin-top:28px"><a class="cta" href="#formTop" data-open>Take the 2-minute self-check</a></p>
+</div></section>
+</div>
+
+<footer><div class="wrap">© Savory &amp; Partners · +971 4 430 17 17 · info@savoryandpartners.com · Information on this page is general, not legal or tax advice for your situation. Costs and timelines are indicative.</div></footer>
+
+<div class="sticky" id="sticky"><button class="cta" data-open>Take the 2-minute self-check</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="GCC Mobility Risk self-check">
+  <div class="box">
+    <div class="mhead">Before you go: what's your score?<small>7 yes/no questions. Your score and the full report right after.</small></div>
+    <button class="x" id="closeModal" aria-label="Close">×</button>
+    <div class="mbody" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- The Salesforce form lives here until the gate step moves it into the self-check. Nayan: put S&P's Marketing Form inside #sfForm. -->
+<div id="sfParking" hidden><div id="sfForm"></div></div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var persona = (q.get("p") || "").toLowerCase();
+
+  /* ---------- persona headlines ---------- */
+  var P = {
+    sponsor:  {h:"Your Career Is in the Gulf. Is Your Plan B Ready?", s:"When your family's residence comes through one employer, a second residence keeps your options open through any career move. Two minutes, 7 yes/no questions."},
+    renewal:  {h:"Built Your Life in the Gulf? Give It a Second Base", s:"Many long-term residents and Golden Visa holders add a second residence or citizenship, so their family always has a second option. See where you stand in 2 minutes."},
+    kids:     {h:"A Child on Your Sponsorship Turns 18 Soon?", s:"As your children approach 18 and university, the residence and passport they hold start to shape their choices. Plan it early and they'll have more of them."},
+    travel:   {h:"Your Life Is in the Gulf. Your Visa Queue Isn't.", s:"UK, Schengen and US visas depend on the passport you hold, wherever you live. See your score, and which second passports remove the queue."},
+    founder:  {h:"You Diversify Your Business. Do the Same for Your Family.", s:"Company, visa, property and accounts in one jurisdiction is a single base. A second residence or citizenship gives your family and your structure a second one. See your score in 2 minutes."},
+    wealth:   {h:"Diversified Assets. One Jurisdiction.", s:"Property, a company, several currencies, all in one place. Holding part of it in a second jurisdiction is standard wealth planning. Take the 2-minute self-check."}
+  };
+  if (P[persona]) { document.getElementById("headline").textContent = P[persona].h; document.getElementById("subline").textContent = P[persona].s; }
+
+  /* ---------- questions ---------- */
+  var Q7 = [
+    "Is the Gulf the only place where your whole family has the right to live?",
+    "Does your residence visa depend on one employer, sponsor or company?",
+    "Does your long-term stay depend on renewing a permit rather than a permanent right?",
+    "Will a child on your sponsorship turn 18, or start university or a first job, in the next five years?",
+    "Does anyone in your family need a visa for the UK, the Schengen area or the US?",
+    "Would it take more than three months to free up the money to relocate your family?",
+    "Are most of your bank accounts, property and company assets in one country?"
+  ];
+  var COUNTRIES = "Afghanistan,Algeria,Australia,Bahrain,Bangladesh,Canada,China,Egypt,France,Germany,Ghana,India,Indonesia,Iran,Iraq,Ireland,Italy,Jordan,Kenya,Kuwait,Lebanon,Libya,Malaysia,Morocco,Nepal,Netherlands,Nigeria,Oman,Pakistan,Palestine,Philippines,Qatar,Russia,Saudi Arabia,South Africa,Sri Lanka,Sudan,Syria,Tunisia,Turkey,Ukraine,United Arab Emirates,United Kingdom,United States,Yemen".split(",");
+  var EXTRA = [
+    {k:"passport", t:"Your score is almost ready. Which passport do you travel on?", type:"country"},
+    {k:"residence", t:"Where do you live now?", o:["UAE","Saudi Arabia","Qatar","Kuwait","Bahrain","Oman","Other"]},
+    {k:"family", t:"Who would a second option need to cover?", o:["Just me","Me and my spouse","My family with children"]},
+    {k:"budget", t:"If a route fits, roughly how much could you put into it?", o:["Under US$100k","US$100k to 250k","US$250k to 1M","Over US$1M"], note:"Second residency starts from about US$100k and second citizenship from about US$200k, plus fees. This keeps your results to routes you can use."},
+    {k:"timeline", t:"When would you want a second option in place?", o:["Within 6 months","6 to 12 months","1 to 2 years","Just exploring"]}
+  ];
+  var TOTAL = Q7.length + EXTRA.length;
+  var S = {ans:[], step:0};
+  var stepEl = document.getElementById("qStep"), countEl = document.getElementById("qCount"), barEl = document.getElementById("qBar");
+  var startedQuiz = false;
+
+  function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function progress(i){ countEl.textContent = Math.min(i+1, TOTAL) + " / " + TOTAL; barEl.style.width = Math.round(i / TOTAL * 100) + "%"; }
+
+  function render(){
+    var i = S.step, h = "";
+    progress(i);
+    if (i < Q7.length) {
+      h = '<p class="qn">Question ' + (i+1) + ' of 7</p><p class="qt">' + Q7[i] + '</p><div class="opts two"><button class="opt" data-v="Yes">Yes</button><button class="opt" data-v="No">No</button></div>';
+    } else if (i < TOTAL) {
+      var e = EXTRA[i - Q7.length];
+      h = '<p class="qn">About you</p><p class="qt">' + e.t + '</p>';
+      if (e.type === "country") {
+        h += '<input type="text" id="cIn" list="cList" placeholder="Start typing a country" autocomplete="off"><datalist id="cList">' + COUNTRIES.map(function(c){return '<option value="'+c+'">';}).join("") + '</datalist><button class="cta next" id="cNext">Next</button>';
+      } else {
+        h += '<div class="opts">' + e.o.map(function(o){ return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>'; }).join("") + '</div>';
+      }
+      if (e.note) h += '<p class="note">' + e.note + '</p>';
+    } else {
+      return gate();
+    }
+    if (i > 0) h += '<button class="back" id="qBack">← Back</button>';
+    stepEl.innerHTML = h;
+    stepEl.querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){ answer(b.getAttribute("data-v")); }; });
+    var cn = document.getElementById("cNext");
+    if (cn) { var ci = document.getElementById("cIn"); cn.onclick = function(){ if (ci.value.trim().length > 1) answer(ci.value.trim()); else ci.focus(); }; ci.onkeydown = function(ev){ if (ev.key === "Enter") cn.click(); }; }
+    var bk = document.getElementById("qBack"); if (bk) bk.onclick = function(){ S.step--; render(); };
+  }
+  function answer(v){
+    if (!startedQuiz) { startedQuiz = true; px('gcc_quiz_start', {persona: persona || 'none'}); gtag('event','gcc_quiz_start'); }
+    if (S.step < Q7.length) S.ans[S.step] = v; else S[EXTRA[S.step - Q7.length].k] = v;
+    S.step++; render();
+  }
+
+  function score(){ return S.ans.filter(function(a){ return a === "Yes"; }).length; }
+  function grade(){
+    var sc = score();
+    if (S.budget === "Under US$100k") return "C";
+    var big = (S.budget === "US$250k to 1M" || S.budget === "Over US$1M");
+    var soon = (S.timeline === "Within 6 months" || S.timeline === "6 to 12 months");
+    return (big && soon && sc >= 2) ? "A" : "B";
+  }
+  function level(sc){ return sc <= 1 ? "Low" : (sc <= 4 ? "Medium" : "High"); }
+
+  /* ---------- gate: the Salesforce form ---------- */
+  function setField(name, val){
+    var box = document.getElementById("sfForm");
+    var el = box.querySelector('[name="' + name + '"]') || box.querySelector('#' + CSS.escape(name));
+    if (el) el.value = val;
+  }
+  function fillHidden(){
+    var sc = score(), gr = grade(), F = CONFIG.FIELDS;
+    var answers = S.ans.map(function(a,i){ return (i+1) + (a === "Yes" ? "Y" : "N"); }).join(" ");
+    setField(F.score, sc); setField(F.grade, gr); setField(F.answers, answers);
+    setField(F.passport, S.passport || ""); setField(F.residence, S.residence || ""); setField(F.family, S.family || "");
+    setField(F.budget, S.budget || ""); setField(F.timeline, S.timeline || ""); setField(F.persona, persona || "");
+    ["utm_source","utm_medium","utm_campaign","utm_content","fbclid"].forEach(function(k){ if (F[k]) setField(F[k], SRC[k] || ""); });
+    setField(F.summary, "GCC audit | grade " + gr + " | score " + sc + "/7 (" + level(sc) + ") | " + answers + " | passport " + S.passport + " | lives " + S.residence + " | " + S.family + " | budget " + S.budget + " | " + S.timeline + " | ad " + (SRC.utm_content || "none") + " | source " + (SRC.utm_source || "direct") + "/" + (SRC.utm_campaign || "-"));
+  }
+  function gate(){
+    progress(TOTAL);
+    barEl.style.width = "100%";
+    countEl.textContent = "Last step";
+    stepEl.innerHTML = '<div class="gate"><div class="locked"><b>' + score() + '/7</b><span>Your score is ready. Add your details to see it and get the full report.</span></div><div id="sfSlot"></div><button class="back" id="qBack">← Back</button></div>';
+    var form = document.getElementById("sfForm");
+    document.getElementById("sfSlot").appendChild(form);
+    if (!CONFIG.SF_FORM_READY && !form.querySelector("form")) previewForm(form);
+    fillHidden();
+    // Keep the hidden fields current right before any submit
+    form.addEventListener("submit", fillHidden, true);
+    form.addEventListener("click", function(e){ if (e.target.closest('button,input[type=submit]')) fillHidden(); }, true);
+    document.getElementById("qBack").onclick = function(){ document.getElementById("sfParking").appendChild(form); S.step--; render(); };
+    px('gcc_quiz_gate', {risk_score: score()}); gtag('event','gcc_quiz_gate');
+  }
+  function previewForm(box){
+    box.innerHTML = '<div class="preview"><p class="warn">PREVIEW FORM: Nayan replaces this with the Salesforce form</p><input placeholder="Full name"><input placeholder="Email"><input placeholder="WhatsApp number"><button class="cta next" id="pvSubmit">Show my score</button></div>';
+    document.getElementById("pvSubmit").onclick = function(){ window.gccAuditDone(); };
+  }
+
+  /* ---------- success: listen for the site's existing Salesforce form event ---------- */
+  var done = false;
+  window.gccAuditDone = function(){
+    if (done) return; done = true;
+    showResult();
+  };
+  var origPush = window.dataLayer.push;
+  window.dataLayer.push = function(){
+    for (var i = 0; i < arguments.length; i++) {
+      var ev = arguments[i];
+      if (ev && (ev.event === "hubspot-form-success" || ev.event === "salesforce_form_submission" || ev.event === "sf_form_success")) {
+        var box = document.getElementById("sfForm");
+        if (box && box.closest("#sfSlot")) setTimeout(window.gccAuditDone, 0);
+      }
+    }
+    return origPush.apply(window.dataLayer, arguments);
+  };
+
+  function showResult(){
+    var sc = score(), gr = grade(), lv = level(sc), sid = "gcc-" + Date.now();
+    closeModal();
+    document.getElementById("landing").style.display = "none";
+    document.getElementById("sticky").classList.remove("show");
+    document.getElementById("result").style.display = "block";
+    window.scrollTo(0,0);
+    document.getElementById("rScore").textContent = sc;
+    document.getElementById("rLevel").textContent = lv + " risk";
+    document.getElementById("rText").textContent = {
+      Low: "Well diversified. Review once a year, and again whenever your job, sponsor or family situation changes.",
+      Medium: "A few gaps. Each one is easier to close now, while nothing is forcing your hand.",
+      High: "Several of your family's plans rest on one country. Adding a second option early gives you the most routes and the best terms."
+    }[lv];
+    var wa = "https://wa.me/" + CONFIG.WHATSAPP + "?text=" + encodeURIComponent("Hi, I just did the GCC Mobility Risk self-check (score " + sc + "/7, grade " + gr + "). I'd like to speak to an adviser.");
+    var h = "";
+    if (gr === "A" || gr === "B") {
+      h += '<a class="cta" id="callBtn" href="tel:' + CONFIG.PHONE + '">Call an adviser now</a>';
+      h += '<a class="cta wa" id="waBtn" href="' + wa + '" target="_blank" rel="noopener">WhatsApp an adviser</a>';
+      h += '<a class="cta ghost" id="pdfBtn" href="' + CONFIG.PDF_URL + '" target="_blank" rel="noopener">Download the full report</a>';
+    } else {
+      h += '<a class="cta" id="pdfBtn" href="' + CONFIG.PDF_URL + '" target="_blank" rel="noopener">Download the full report</a>';
+      h += '<a class="cta ghost" id="waBtn" href="' + wa + '" target="_blank" rel="noopener">Ask an adviser on WhatsApp</a>';
+      h += '<a class="cta ghost" id="callBtn" href="tel:' + CONFIG.PHONE + '">Call us</a>';
+    }
+    document.getElementById("rActions").innerHTML = h;
+    document.getElementById("rNote").textContent = (gr === "A" || gr === "B") ? "An adviser has your answers and will call you shortly. Prefer to talk now? Call or WhatsApp us." : "";
+    var R = [
+      ["One home base","If your family's only right of residence is in one country, a second option gives you choice whenever you need it: for study, work, health or family."],
+      ["One sponsor","When your visa comes through one employer or company, your family's plans follow that one relationship. A second residence keeps options open through any career move."],
+      ["Renewable status","Most residence routes, here and abroad, are renewable permits. A permanent residence or second citizenship elsewhere adds a status that never needs renewing."],
+      ["Your children's next step","As children turn 18 or leave for university, their own residence and passport start to shape their choices. Planning early gives them more of them."],
+      ["Visa queues","UK, Schengen and US visas depend on the passport you hold, wherever you live. The right second passport removes the appointments and paperwork."],
+      ["Funds you can reach","Property and business assets take time to sell or refinance anywhere. Keeping part of your wealth reachable in a second jurisdiction gives you flexibility."],
+      ["One jurisdiction","Accounts, property and companies in one place follow one set of rules and one market. Spreading them is standard wealth planning."]
+    ];
+    var out = "";
+    R.forEach(function(r,i){ if (S.ans[i] === "Yes") out += '<div class="card" style="background:rgba(255,255,255,.04);border-left-color:var(--gold);color:#fff"><span class="n" style="color:var(--gold)">Your "yes" on question ' + (i+1) + '</span><b>' + r[0] + '</b><p style="color:#d6dde6">' + r[1] + '</p></div>'; });
+    if (out) document.getElementById("rRisks").innerHTML = '<h2>What your answers mean</h2>' + out;
+
+    var ev = {lead_score: gr, risk_score: sc, persona: persona || 'none', ad: SRC.utm_content || 'none'};
+    px('gcc_audit_submit', ev, {eventID: sid});
+    if (gr === "A" || gr === "B") px('gcc_audit_qualified', ev, {eventID: sid + "-q"});
+    if (CONFIG.SEND_STANDARD_LEAD) pxStd('Lead', {content_name: 'gcc_audit', content_category: 'grade_' + gr}, {eventID: sid + "-lead"});
+    gtag('event', 'generate_lead', {form_name: 'gcc_audit', lead_score: gr, risk_score: sc});
+    document.getElementById("rActions").addEventListener("click", function(e){
+      var t = e.target.closest("a"); if (!t) return;
+      if (t.id === "waBtn") { px('whatsapp_click', {form_name: 'gcc_audit', lead_score: gr}); pxStd('Contact', {content_name: 'gcc_audit_whatsapp'}); gtag('event','whatsapp_click',{form_name:'gcc_audit'}); }
+      if (t.id === "callBtn") { px('phone_call_click', {form_name: 'gcc_audit', lead_score: gr}); pxStd('Contact', {content_name: 'gcc_audit_call'}); gtag('event','phone_call_click',{form_name:'gcc_audit'}); }
+      if (t.id === "pdfBtn") { px('gcc_report_download', {lead_score: gr}); gtag('event','file_download',{file_name:'gcc-audit-pdf'}); }
+    });
+  }
+
+  /* ---------- pop-up and sticky button (the self-check moves into the pop-up and back) ---------- */
+  var modal = document.getElementById("modal"), quiz = document.getElementById("quiz"), home = document.getElementById("quizHome"), shown = false;
+  function openModal(){ if (done) return; document.getElementById("modalBody").appendChild(quiz); modal.classList.add("open"); shown = true; px('gcc_popup_open'); }
+  function closeModal(){ if (!modal.classList.contains("open")) return; home.appendChild(quiz); modal.classList.remove("open"); }
+  document.getElementById("closeModal").onclick = closeModal;
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); if (window.innerWidth > 860) { document.getElementById("formTop").scrollIntoView({behavior:"smooth"}); } else { openModal(); } }); });
+  setTimeout(function(){ if (!startedQuiz && !shown) openModal(); }, CONFIG.POPUP_SECONDS * 1000);
+  document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY < 10 && !shown && !done) openModal(); });
+  var sticky = document.getElementById("sticky");
+  new IntersectionObserver(function(es){ es.forEach(function(en){ sticky.classList.toggle("show", !en.isIntersecting && !done); }); }).observe(document.getElementById("formTop"));
+
+  render();
+})();
+</script>
+<script>
+document.getElementById("hdrCall").addEventListener("click", function(){ px('phone_call_click', {form_name: 'gcc_audit', place: 'header'}); pxStd('Contact', {content_name: 'gcc_audit_call_header'}); gtag('event','phone_call_click',{form_name:'gcc_audit',place:'header'}); });
+var scrolled = {};
+window.addEventListener("scroll", function(){ var p = (scrollY + innerHeight) / document.body.scrollHeight; [50, 90].forEach(function(t){ if (p * 100 >= t && !scrolled[t]) { scrolled[t] = 1; px('gcc_scroll_' + t); } }); }, {passive: true});
+</script>
+</body>
+</html>

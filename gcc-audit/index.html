@@ -9,7 +9,13 @@
 <script>
 /* ====== SETTINGS ====== */
 var CONFIG = {
-  PIXEL_ID: "390803777935080",      // S&P's Pixel. Remove the pixel block below if the site's GTM already loads it on this page
+  PIXEL_ID: "390803777935080",      // S&P's Meta pixel (dataset "S&P's Pixel")
+  // Tracking only runs on these hosts, so preview copies and test servers never send data.
+  // To test on a staging host, open the page with ?track=1.
+  LIVE_HOSTS: ["savoryandpartners.com", "www.savoryandpartners.com"],
+  // true if the site's GTM already loads S&P's pixel on this page: the page then skips its own
+  // pixel code and PageView (no duplicates) but still sends its events to the same pixel.
+  PIXEL_LOADED_BY_GTM: false,
   GA4_ID: "",                       // leave "" when the site's GTM loads GA4
   WHATSAPP: "9718007879",           // same number as in the PDF
   PHONE: "+97144301717",            // Dubai office, as in the PDF
@@ -18,6 +24,9 @@ var CONFIG = {
   // Salesforce form: Nayan puts S&P's Marketing Form inside <div id="sfForm"> and sets this to true.
   // While false, a red PREVIEW form stands in so the page can be tested end to end.
   SF_FORM_READY: false,
+  // Also send Meta's standard Lead event on submit. Leave false if the site's GTM already sends Lead
+  // when the Salesforce form succeeds (otherwise leads are counted twice).
+  SEND_STANDARD_LEAD: false,
   // Hidden fields on the Salesforce form, by their HTML name. The page writes these before submit.
   FIELDS: {
     summary:   "gcc_summary__c",     // one line with everything; fallback if only a Description field exists
@@ -29,15 +38,38 @@ var CONFIG = {
     family:    "gcc_family__c",
     budget:    "gcc_budget__c",
     timeline:  "gcc_timeline__c",
-    persona:   "gcc_persona__c"
+    persona:   "gcc_persona__c",
+    utm_source:   "gcc_utm_source__c",    // ad source (all five can be left out if the form already has UTM fields)
+    utm_medium:   "gcc_utm_medium__c",
+    utm_campaign: "gcc_utm_campaign__c",
+    utm_content:  "gcc_utm_content__c",  // = the ad name, e.g. travel-question
+    fbclid:       "gcc_fbclid__c"
   }
 };
 </script>
-<!-- Preview copy: tracking switched off -->
-<script>window.fbq=function(){};</script>
+<!-- Meta pixel -->
+<script>
+var TRACK = CONFIG.LIVE_HOSTS.indexOf(location.hostname) > -1 || /[?&]track=1/.test(location.search);
+if (!TRACK) { window.fbq = window.fbq || function(){}; console.info("GCC audit: tracking off on " + location.hostname); }
+else if (!CONFIG.PIXEL_LOADED_BY_GTM) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', CONFIG.PIXEL_ID); fbq('track', 'PageView');
+}
+// Every page event goes to S&P's pixel only (trackSingle), even if GTM loads other pixels too.
+function px(name, params, opts){ if (!TRACK) return; try { fbq('trackSingleCustom', CONFIG.PIXEL_ID, name, params || {}, opts || {}); } catch(e){} }
+function pxStd(name, params, opts){ if (!TRACK) return; try { fbq('trackSingle', CONFIG.PIXEL_ID, name, params || {}, opts || {}); } catch(e){} }
+// Ad source: keep UTMs and fbclid for the whole visit, so they reach Salesforce even after the pop-up.
+var SRC = (function(){
+  var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"], q = new URLSearchParams(location.search), o = {};
+  try { o = JSON.parse(sessionStorage.getItem("gcc_src") || "{}"); } catch(e){}
+  keys.forEach(function(k){ if (q.get(k)) o[k] = q.get(k); });
+  try { sessionStorage.setItem("gcc_src", JSON.stringify(o)); } catch(e){}
+  return o;
+})();
+</script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-if (false && CONFIG.GA4_ID) { var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA4_ID; document.head.appendChild(g); gtag('js',new Date()); gtag('config',CONFIG.GA4_ID); }
+if (TRACK && CONFIG.GA4_ID) { var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA4_ID; document.head.appendChild(g); gtag('js',new Date()); gtag('config',CONFIG.GA4_ID); }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;500;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -164,7 +196,7 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
 </style>
 </head>
 <body>
-<div id="pvbar" style="background:#c9a471;color:#011c2b;padding:8px 16px;font:14px 'PT Sans',sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>Preview: pick the ad persona</b> <select id="pv" style="font-size:16px;padding:4px"><option value="">none (default headline)</option><option value="sponsor">sponsor: career in the Gulf</option><option value="renewal">renewal: long-term resident</option><option value="kids">kids: child turning 18</option><option value="travel">travel: needs UK/Schengen visas</option><option value="founder">founder: business owner</option><option value="wealth">wealth: assets in one jurisdiction</option></select> <a href="ads/" style="color:#011c2b">See the 18 ads</a></div><header><div class="wrap"><img src="logo.png" alt="Savory &amp; Partners crest"><div class="brand">SAVORY <span>&amp;</span> PARTNERS</div><a class="phone" href="tel:+97144301717">Office: +971 (0) 4 430 17 17</a></div></header>
+<div id="pvbar" style="background:#c9a471;color:#011c2b;padding:8px 16px;font:14px 'PT Sans',sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>Preview: pick the ad persona</b> <select id="pv" style="font-size:16px;padding:4px"><option value="">none (default headline)</option><option value="sponsor">sponsor: career in the Gulf</option><option value="renewal">renewal: long-term resident</option><option value="kids">kids: child turning 18</option><option value="travel">travel: needs UK/Schengen visas</option><option value="founder">founder: business owner</option><option value="wealth">wealth: assets in one jurisdiction</option></select> <a href="ads/" style="color:#011c2b">See the 18 ads</a></div><header><div class="wrap"><img src="logo.png" alt="Savory &amp; Partners crest"><div class="brand">SAVORY <span>&amp;</span> PARTNERS</div><a class="phone" id="hdrCall" href="tel:+97144301717">Office: +971 (0) 4 430 17 17</a></div></header>
 
 <!-- ============ RESULT VIEW (shown after the Salesforce form succeeds) ============ -->
 <div id="result"><div class="wrap">
@@ -344,7 +376,7 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
     var bk = document.getElementById("qBack"); if (bk) bk.onclick = function(){ S.step--; render(); };
   }
   function answer(v){
-    if (!startedQuiz) { startedQuiz = true; fbq('trackCustom','gcc_quiz_start'); gtag('event','gcc_quiz_start'); }
+    if (!startedQuiz) { startedQuiz = true; px('gcc_quiz_start', {persona: persona || 'none'}); gtag('event','gcc_quiz_start'); }
     if (S.step < Q7.length) S.ans[S.step] = v; else S[EXTRA[S.step - Q7.length].k] = v;
     S.step++; render();
   }
@@ -371,7 +403,8 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
     setField(F.score, sc); setField(F.grade, gr); setField(F.answers, answers);
     setField(F.passport, S.passport || ""); setField(F.residence, S.residence || ""); setField(F.family, S.family || "");
     setField(F.budget, S.budget || ""); setField(F.timeline, S.timeline || ""); setField(F.persona, persona || "");
-    setField(F.summary, "GCC audit | grade " + gr + " | score " + sc + "/7 (" + level(sc) + ") | " + answers + " | passport " + S.passport + " | lives " + S.residence + " | " + S.family + " | budget " + S.budget + " | " + S.timeline + " | ad " + (q.get("utm_content") || "none"));
+    ["utm_source","utm_medium","utm_campaign","utm_content","fbclid"].forEach(function(k){ if (F[k]) setField(F[k], SRC[k] || ""); });
+    setField(F.summary, "GCC audit | grade " + gr + " | score " + sc + "/7 (" + level(sc) + ") | " + answers + " | passport " + S.passport + " | lives " + S.residence + " | " + S.family + " | budget " + S.budget + " | " + S.timeline + " | ad " + (SRC.utm_content || "none") + " | source " + (SRC.utm_source || "direct") + "/" + (SRC.utm_campaign || "-"));
   }
   function gate(){
     progress(TOTAL);
@@ -386,7 +419,7 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
     form.addEventListener("submit", fillHidden, true);
     form.addEventListener("click", function(e){ if (e.target.closest('button,input[type=submit]')) fillHidden(); }, true);
     document.getElementById("qBack").onclick = function(){ document.getElementById("sfParking").appendChild(form); S.step--; render(); };
-    fbq('trackCustom','gcc_quiz_gate', {risk_score: score()}); gtag('event','gcc_quiz_gate');
+    px('gcc_quiz_gate', {risk_score: score()}); gtag('event','gcc_quiz_gate');
   }
   function previewForm(box){
     box.innerHTML = '<div class="preview"><p class="warn">PREVIEW FORM: Nayan replaces this with the Salesforce form</p><input placeholder="Full name"><input placeholder="Email"><input placeholder="WhatsApp number"><button class="cta next" id="pvSubmit">Show my score</button></div>';
@@ -451,20 +484,22 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
     R.forEach(function(r,i){ if (S.ans[i] === "Yes") out += '<div class="card" style="background:rgba(255,255,255,.04);border-left-color:var(--gold);color:#fff"><span class="n" style="color:var(--gold)">Your "yes" on question ' + (i+1) + '</span><b>' + r[0] + '</b><p style="color:#d6dde6">' + r[1] + '</p></div>'; });
     if (out) document.getElementById("rRisks").innerHTML = '<h2>What your answers mean</h2>' + out;
 
-    fbq('trackCustom', 'gcc_audit_submit', {lead_score: gr, risk_score: sc, persona: persona || 'none'}, {eventID: sid});
-    if (gr === "A" || gr === "B") fbq('trackCustom', 'gcc_audit_qualified', {lead_score: gr, risk_score: sc}, {eventID: sid + "-q"});
+    var ev = {lead_score: gr, risk_score: sc, persona: persona || 'none', ad: SRC.utm_content || 'none'};
+    px('gcc_audit_submit', ev, {eventID: sid});
+    if (gr === "A" || gr === "B") px('gcc_audit_qualified', ev, {eventID: sid + "-q"});
+    if (CONFIG.SEND_STANDARD_LEAD) pxStd('Lead', {content_name: 'gcc_audit', content_category: 'grade_' + gr}, {eventID: sid + "-lead"});
     gtag('event', 'generate_lead', {form_name: 'gcc_audit', lead_score: gr, risk_score: sc});
     document.getElementById("rActions").addEventListener("click", function(e){
       var t = e.target.closest("a"); if (!t) return;
-      if (t.id === "waBtn") { fbq('trackCustom','whatsapp_click'); gtag('event','whatsapp_click',{form_name:'gcc_audit'}); }
-      if (t.id === "callBtn") { fbq('trackCustom','phone_call_click'); gtag('event','phone_call_click',{form_name:'gcc_audit'}); }
-      if (t.id === "pdfBtn") { fbq('trackCustom','gcc_report_download'); gtag('event','file_download',{file_name:'gcc-audit-pdf'}); }
+      if (t.id === "waBtn") { px('whatsapp_click', {form_name: 'gcc_audit', lead_score: gr}); pxStd('Contact', {content_name: 'gcc_audit_whatsapp'}); gtag('event','whatsapp_click',{form_name:'gcc_audit'}); }
+      if (t.id === "callBtn") { px('phone_call_click', {form_name: 'gcc_audit', lead_score: gr}); pxStd('Contact', {content_name: 'gcc_audit_call'}); gtag('event','phone_call_click',{form_name:'gcc_audit'}); }
+      if (t.id === "pdfBtn") { px('gcc_report_download', {lead_score: gr}); gtag('event','file_download',{file_name:'gcc-audit-pdf'}); }
     });
   }
 
   /* ---------- pop-up and sticky button (the self-check moves into the pop-up and back) ---------- */
   var modal = document.getElementById("modal"), quiz = document.getElementById("quiz"), home = document.getElementById("quizHome"), shown = false;
-  function openModal(){ if (done) return; document.getElementById("modalBody").appendChild(quiz); modal.classList.add("open"); shown = true; fbq('trackCustom','gcc_popup_open'); }
+  function openModal(){ if (done) return; document.getElementById("modalBody").appendChild(quiz); modal.classList.add("open"); shown = true; px('gcc_popup_open'); }
   function closeModal(){ if (!modal.classList.contains("open")) return; home.appendChild(quiz); modal.classList.remove("open"); }
   document.getElementById("closeModal").onclick = closeModal;
   modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
@@ -476,6 +511,11 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
 
   render();
 })();
+</script>
+<script>
+document.getElementById("hdrCall").addEventListener("click", function(){ px('phone_call_click', {form_name: 'gcc_audit', place: 'header'}); pxStd('Contact', {content_name: 'gcc_audit_call_header'}); gtag('event','phone_call_click',{form_name:'gcc_audit',place:'header'}); });
+var scrolled = {};
+window.addEventListener("scroll", function(){ var p = (scrollY + innerHeight) / document.body.scrollHeight; [50, 90].forEach(function(t){ if (p * 100 >= t && !scrolled[t]) { scrolled[t] = 1; px('gcc_scroll_' + t); } }); }, {passive: true});
 </script>
 <script>(function(){var sel=document.getElementById("pv"),q=new URLSearchParams(location.search);sel.value=(q.get("p")||"").toLowerCase();sel.onchange=function(){var u=new URL(location.href);if(sel.value)u.searchParams.set("p",sel.value);else u.searchParams.delete("p");location.href=u.toString();};})();</script>
 </body>
