@@ -491,8 +491,8 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
     gtag('event', 'generate_lead', {form_name: 'gcc_audit', lead_score: gr, risk_score: sc});
     document.getElementById("rActions").addEventListener("click", function(e){
       var t = e.target.closest("a"); if (!t) return;
-      if (t.id === "waBtn") { px('whatsapp_click', {form_name: 'gcc_audit', lead_score: gr}); pxStd('Contact', {content_name: 'gcc_audit_whatsapp'}); gtag('event','whatsapp_click',{form_name:'gcc_audit'}); }
-      if (t.id === "callBtn") { px('phone_call_click', {form_name: 'gcc_audit', lead_score: gr}); pxStd('Contact', {content_name: 'gcc_audit_call'}); gtag('event','phone_call_click',{form_name:'gcc_audit'}); }
+      if (t.id === "waBtn") { px('gcc_whatsapp_click', {lead_score: gr}); gtag('event','whatsapp_click',{form_name:'gcc_audit'}); }
+      if (t.id === "callBtn") { px('gcc_call_click', {lead_score: gr}); gtag('event','phone_call_click',{form_name:'gcc_audit'}); }
       if (t.id === "pdfBtn") { px('gcc_report_download', {lead_score: gr}); gtag('event','file_download',{file_name:'gcc-audit-pdf'}); }
     });
   }
@@ -513,7 +513,7 @@ footer{padding:28px 0 100px;color:#b9c7d1;font-size:13px;background:var(--deep)}
 })();
 </script>
 <script>
-document.getElementById("hdrCall").addEventListener("click", function(){ px('phone_call_click', {form_name: 'gcc_audit', place: 'header'}); pxStd('Contact', {content_name: 'gcc_audit_call_header'}); gtag('event','phone_call_click',{form_name:'gcc_audit',place:'header'}); });
+document.getElementById("hdrCall").addEventListener("click", function(){ px('gcc_call_click', {place: 'header'}); gtag('event','phone_call_click',{form_name:'gcc_audit',place:'header'}); });
 var scrolled = {};
 window.addEventListener("scroll", function(){ var p = (scrollY + innerHeight) / document.body.scrollHeight; [50, 90].forEach(function(t){ if (p * 100 >= t && !scrolled[t]) { scrolled[t] = 1; px('gcc_scroll_' + t); } }); }, {passive: true});
 </script>

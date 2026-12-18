@@ -35,11 +35,12 @@ All tracking settings are in `CONFIG` at the top of index.html.
 | Reaches the form | gcc_quiz_gate {risk_score} | gcc_quiz_gate |
 | Form submitted, score shown | gcc_audit_submit {lead_score, risk_score, persona, ad} + eventID | generate_lead |
 | Same, grade A or B | gcc_audit_qualified + eventID | |
-| WhatsApp button | whatsapp_click + standard Contact | whatsapp_click |
-| Call button (result or header) | phone_call_click + standard Contact | phone_call_click |
+| WhatsApp button | gcc_whatsapp_click {lead_score} | whatsapp_click |
+| Call button (result or header) | gcc_call_click | phone_call_click |
 | PDF download | gcc_report_download | file_download |
 | Scroll 50% / 90% | gcc_scroll_50 / gcc_scroll_90 | |
 
+- **Event names start with gcc_ on purpose.** The site's own code already sends `salesforce_form_submission`, `whatsapp_click` and `phone_call_click` to S&P's pixel site-wide. Those keep working on this page as usual and still count in the existing "Lead | Salesforce form" and "Contact | …" conversions. Using new names means this page never sends a second copy of them.
 - **eventID** is set on the submit events, so a server-side (Conversions API) copy can be deduplicated later if S&P adds one.
 
 ## 4. Test before ads go live (10 minutes)
@@ -47,7 +48,7 @@ All tracking settings are in `CONFIG` at the top of index.html.
 2. Check PageView appears once (not twice).
 3. Do the self-check, submit the real form with a test name. You should see gcc_quiz_start, gcc_quiz_gate, gcc_audit_submit and the score page.
 4. Check the Salesforce Lead has the gcc_* fields (or the Description line) with utm_content = test.
-5. Tap WhatsApp: whatsapp_click and Contact appear.
+5. Tap WhatsApp: gcc_whatsapp_click appears (and the site's own whatsapp_click, if its code covers this page).
 
 ## 5. In Meta (Marko)
-Create a custom conversion from the custom event `gcc_audit_submit` (name it "Lead | GCC audit", category Lead) so the ad sets can optimise on it. Optional: one from `gcc_audit_qualified` to report qualified leads.
+Nothing to create. S&P's ad sets optimise straight on a pixel custom event sent from code (AdSet_WhatsAppClick_GCC_EN uses `whatsapp_click`), and the GCC ad sets work the same way: in each ad set choose Conversion location Website, dataset S&P's Pixel, conversion event **gcc_audit_submit**. It shows in that list once it has fired at least once on the live page, so do the test in step 4 first.
