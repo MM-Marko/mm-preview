@@ -1,5 +1,7 @@
 # GCC audit page: what's needed (about 30 to 45 minutes)
 
+> **Use the Next.js version instead: [`../gcc-audit-next`](../gcc-audit-next).** Same page and tracking. This static copy is kept only as a reference.
+
 Publish this folder as a static page at **savoryandpartners.com/gcc-audit** (index.html, logo.png, report-cover.jpg, GCC-Mobility-Risk-Audit-2026.pdf). No site menu; `noindex` is already set.
 
 ## 1. The Salesforce form
