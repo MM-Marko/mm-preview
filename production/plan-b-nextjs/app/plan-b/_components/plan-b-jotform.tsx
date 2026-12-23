@@ -58,7 +58,7 @@ export default function PlanBJotform({ formId, src, title, iframeRef, defaultHei
           title={title}
           src={src}
           onLoad={() => setLoaded(true)}
-          allow="geolocation; microphone; camera; fullscreen; payment"
+          allow="geolocation; microphone; camera; payment"
           className="block w-full border-none"
           style={{ height: height ?? defaultHeight }}
         />
