@@ -1,3 +1,5 @@
+> **Superseded.** Use the Next.js version in [`../plan-b-nextjs/`](../plan-b-nextjs/) instead. This static page is kept only for reference.
+
 # MM Plan B Map page: what's needed (about 20 to 30 minutes)
 
 Publish `index.html` as a static page at **millionairemigrant.com/plan-b**. No site menu; `noindex` is already set. Ad links add `?p=<persona>` (exit, saas, ecom, retire, property, wealth, expat, creator, remote) and UTMs; the page changes its headline from `p` and passes `p`, the UTMs and fbclid into the Jotform form.
