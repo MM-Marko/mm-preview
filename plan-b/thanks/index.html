@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Plan B Map | Millionaire Migrant (preview)</title>
+<!-- PREVIEW ONLY: no pixel, GTM or analytics on this page. -->
+<style>
+@font-face{font-family:iowanOldStyle;src:url(https://www.millionairemigrant.com/_next/static/media/fa0520225c6f3d07-s.p.d28ba1c8.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;color:#fff;background:#050505}
+header{position:sticky;top:0;z-index:10;background:#fff}
+header .in{max-width:1440px;margin:0 auto;padding:16px}
+@media(min-width:768px){header .in{padding:16px 24px}}
+@media(min-width:1024px){header .in{padding:16px 40px}}
+main{min-height:80vh;padding:48px 16px}
+.wrap{max-width:768px;margin:0 auto;text-align:center}
+h1{font-family:iowanOldStyle,"Iowan Old Style",Georgia,serif;font-weight:400;font-size:36px;line-height:1.15;margin:0 0 16px}
+p{font-size:18px;line-height:1.5;margin:0 0 32px}
+.btn{display:inline-flex;background:#cba272;color:#050505;padding:16px 24px;border-radius:2px;font-weight:500;text-decoration:none;font-size:16px}
+.btn:hover{background:#d8ba96}
+iframe{display:block;width:100%;height:720px;border:0;border-radius:2px;background:#fff}
+.small{font-size:14px;opacity:.7;margin:16px 0 0}
+.pv{background:#d8b25a;color:#111;font:14px ui-sans-serif,system-ui;padding:8px 16px;text-align:center}
+.pv a{color:#111;font-weight:700}
+</style>
+</head>
+<body>
+<div class="pv">Preview of /plan-b/thanks · <a href="?score=A">A/B version</a> · <a href="?score=C">C version</a></div>
+<header><div class="in"><a href="/"><img alt="Millionaire Migrant" width="37" height="40" src="https://cdn.sanity.io/images/hxxe4r0k/production/e0f02548e462152c28936acf2d53f72f1526d07f-37x40.svg"></a></div></header>
+<main><div class="wrap" id="body"></div></main>
+<script>
+var c = (new URLSearchParams(location.search).get("score")||"A").toUpperCase() === "C";
+document.getElementById("body").innerHTML = c
+ ? '<h1>Thanks for your answers.</h1><p>The full Blueprint isn\u2019t the right step right now, and that\u2019s fine. We\u2019ve emailed you our free guides to start with.</p><a class="btn" href="https://www.millionairemigrant.com/guides">See the free guides</a>'
+ : '<h1>One last step: pick your time.</h1><p>Book your free 30-minute Plan B Map call with Zorana.</p><iframe title="Book your Plan B Map call" src="https://calendly.com/d/d256-sj3-dt4/build-your-blueprint-30-min?hide_gdpr_banner=1"></iframe><p class="small">Can\u2019t find a time? Zorana will also message you on WhatsApp.</p>';
+</script>
+</body>
+</html>
