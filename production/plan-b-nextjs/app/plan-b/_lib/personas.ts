@@ -67,13 +67,13 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
     headline: "Built for creators who live everywhere",
     subline:
       "You earn from 20 countries and travel most of the year. Your tax residency should be a choice, not an accident.",
-    formAnswer: "Creator, global income",
+    formAnswer: "Creator with global income",
   },
   remote: {
     headline: "Your laptop goes anywhere. So can your tax residency.",
     subline:
       "If you earn in dollars from a laptop, where you live is a choice, and so is a big part of your tax bill.",
-    formAnswer: "Remote, paid in dollars",
+    formAnswer: "Remote worker paid in USD",
   },
 };
 

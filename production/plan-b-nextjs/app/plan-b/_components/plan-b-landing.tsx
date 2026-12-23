@@ -255,7 +255,7 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
             className="bg-background-white text-text-dark-primary scroll-mt-28 overflow-hidden rounded-xs shadow-2xl"
           >
             <div className="bg-accent-dark-gold px-5 py-3 font-semibold">
-              Get your free Plan B Map: 7 quick questions
+              Get your free Plan B Map: 6 quick questions
             </div>
             <PlanBJotform formId={PLANB_FORM_ID} src={heroSrc} title="Plan B Map form" iframeRef={heroRef} />
           </div>
@@ -268,7 +268,7 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
           <h2 className="section-title mb-10">How it works</h2>
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              ["1", "Answer 9 questions", "Two minutes. It tells us where you are and where you want to be."],
+              ["1", "Answer 6 questions", "Two minutes. It tells us where you are and where you want to be."],
               ["2", "Pick a time", "Choose a 30-minute slot that suits you. Most people talk to us within 3 days."],
               [
                 "3",
@@ -402,7 +402,7 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
         <div className="bg-background-white relative max-h-[94vh] w-full max-w-xl overflow-auto rounded-xs">
           <div className="bg-accent-dark-gold px-5 py-4 pr-12 font-semibold">
             Before you go: get your free Plan B Map
-            <small className="block font-normal">7 quick questions. Takes 2 minutes.</small>
+            <small className="block font-normal">6 quick questions. Takes 2 minutes.</small>
           </div>
           <button
             type="button"
