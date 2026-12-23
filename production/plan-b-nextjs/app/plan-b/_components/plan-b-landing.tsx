@@ -4,9 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import PlanBJotform from "./plan-b-jotform";
 import { DEFAULT_HEADLINE, DEFAULT_SUBLINE, getPersona } from "../_lib/personas";
 import { readAdParams, saveAdParams, type AdParams } from "../_lib/ad-params";
-import { PLANB_FORM_ID, planbEvents, type FormPlace, type PopupTrigger } from "../_lib/tracking";
+import { PLANB_FORM_ID, planbEvents, type FormPlace } from "../_lib/tracking";
 
-const POPUP_SECONDS = 20;
 /** VSL's YouTube ID once it's ready; "" hides the video block. */
 const YOUTUBE_ID = "";
 
@@ -51,13 +50,9 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
   const ad = params.utm_content ?? "none";
 
   const heroRef = useRef<HTMLIFrameElement | null>(null);
-  const modalRef = useRef<HTMLIFrameElement | null>(null);
   const formStarted = useRef(false);
   const submitted = useRef(false);
-  const popupShown = useRef(false);
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalLoaded, setModalLoaded] = useState(false);
   const [heroVisible, setHeroVisible] = useState(true);
   const [done, setDone] = useState(false);
   const formBoxRef = useRef<HTMLDivElement | null>(null);
@@ -92,41 +87,10 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
     if (persona) document.title = `${persona.headline} | Millionaire Migrant`;
   }, [persona]);
 
-  const openModal = useCallback(
-    (trigger: PopupTrigger, button?: string) => {
-      if (submitted.current) return;
-      setModalLoaded(true);
-      setModalOpen(true);
-      popupShown.current = true;
-      planbEvents.popupOpen({ persona: personaKey, trigger, button });
-    },
-    [personaKey],
-  );
-
-  const closeModal = useCallback(() => {
-    setModalOpen(false);
-    planbEvents.popupClose({ persona: personaKey });
-  }, [personaKey]);
-
   const onCta = (button: string) => {
     planbEvents.ctaClick({ persona: personaKey, button });
-    openModal("cta", button);
+    formBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-
-  // Timer + exit intent, but never on someone already filling in the hero form
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!formStarted.current && !popupShown.current) openModal("timer");
-    }, POPUP_SECONDS * 1000);
-    const onMouseOut = (e: MouseEvent) => {
-      if (!e.relatedTarget && e.clientY < 10 && !formStarted.current && !popupShown.current) openModal("exit_intent");
-    };
-    document.addEventListener("mouseout", onMouseOut);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("mouseout", onMouseOut);
-    };
-  }, [openModal]);
 
   // Form start: focus moves into one of the iframes (window blurs)
   useEffect(() => {
@@ -134,9 +98,8 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
       setTimeout(() => {
         if (formStarted.current) return;
         const el = document.activeElement;
-        const place: FormPlace | null =
-          el === heroRef.current ? "hero" : el === modalRef.current ? "popup" : null;
-        if (!place) return;
+        if (el !== heroRef.current) return;
+        const place: FormPlace = "hero";
         formStarted.current = true;
         planbEvents.formStart({ persona: personaKey, form_place: place });
       }, 0);
@@ -158,8 +121,7 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
       if (!isDone || submitted.current) return;
       submitted.current = true;
       setDone(true);
-      const place: FormPlace = e.source === modalRef.current?.contentWindow ? "popup" : "hero";
-      planbEvents.submit({ persona: personaKey, form_place: place, ad });
+      planbEvents.submit({ persona: personaKey, form_place: "hero", ad });
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -173,19 +135,6 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
     io.observe(el);
     return () => io.disconnect();
   }, []);
-
-  // Popup: Escape closes, page doesn't scroll behind it
-  useEffect(() => {
-    if (!modalOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeModal();
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [modalOpen, closeModal]);
 
   const [videoOn, setVideoOn] = useState(false);
 
@@ -391,35 +340,6 @@ export default function PlanBLanding({ initialParams }: { initialParams: AdParam
         </div>
       )}
 
-      {/* Full-screen pop-up: iframe loads on first open and stays mounted after */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Plan B Map form"
-        className={`fixed inset-0 z-[60] items-center justify-center bg-black/80 p-4 ${modalOpen ? "flex" : "hidden"}`}
-        onClick={(e) => e.target === e.currentTarget && closeModal()}
-      >
-        <div className="bg-background-white relative max-h-[94vh] w-full max-w-xl overflow-auto rounded-xs">
-          <div className="bg-accent-dark-gold px-5 py-4 pr-12 font-semibold">
-            Before you go: get your free Plan B Map
-            <small className="block font-normal">6 quick questions. Takes 2 minutes.</small>
-          </div>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={closeModal}
-            className="absolute top-2 right-3 cursor-pointer text-3xl leading-none"
-          >
-            ×
-          </button>
-          <PlanBJotform
-            formId={PLANB_FORM_ID}
-            src={modalLoaded ? formSrc("popup") : null}
-            title="Plan B Map form (pop-up)"
-            iframeRef={modalRef}
-          />
-        </div>
-      </div>
     </main>
   );
 }

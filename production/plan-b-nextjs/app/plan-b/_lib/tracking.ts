@@ -52,7 +52,6 @@ export function trackJotformSubmit(formId: string, extra: Params = {}) {
   metaCustom("jotform_submit", { form_id: formId, ...extra });
 }
 
-export type PopupTrigger = "timer" | "exit_intent" | "cta";
 export type FormPlace = "hero" | "popup";
 
 export const planbEvents = {
@@ -65,12 +64,7 @@ export const planbEvents = {
     metaCustom("planb_form_start", p);
   },
 
-  popupOpen: (p: { persona: string; trigger: PopupTrigger; button?: string }) => {
-    pushEvent("planb_popup_open", p);
-    metaCustom("planb_popup_open", { persona: p.persona, trigger: p.trigger });
-  },
 
-  popupClose: (p: { persona: string }) => pushEvent("planb_popup_close", p),
 
   ctaClick: (p: { persona: string; button: string }) => pushEvent("planb_cta_click", p),
 

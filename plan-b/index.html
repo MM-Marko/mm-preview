@@ -14,7 +14,6 @@ var CONFIG = {
   PIXEL_ID: "1057799943625685",             // MM Meta dataset
   GA4_ID: "G-TE8Z7G4G1Y",                   // MM GA4 web stream (check it's the right one)
   YOUTUBE_ID: "",                           // optional: YouTube video ID for the intro video; leave "" to hide
-  POPUP_SECONDS: 20                         // full-screen form opens after this many seconds
 };
 </script>
 <script>window.fbq=function(){};window.gtag=function(){};</script>
@@ -67,14 +66,6 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
 .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(11,13,18,.96);border-top:1px solid var(--line);padding:12px 16px;display:none;z-index:40;justify-content:center}
 .sticky.show{display:flex}
 .sticky .cta{width:100%;max-width:520px;text-align:center}
-/* full-screen modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.modal .box{background:#fff;border-radius:14px;width:100%;max-width:560px;max-height:94vh;overflow:hidden;position:relative}
-.modal .mhead{background:var(--gold);color:#111;padding:14px 48px 14px 18px;font-weight:800}
-.modal .mhead small{display:block;font-weight:500}
-.modal iframe{display:block;width:100%;height:min(540px,80vh);border:0}
-.modal .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#111}
 @media(max-width:860px){
  .hero .wrap,.map{grid-template-columns:1fr}
  .grid3{grid-template-columns:1fr}
@@ -157,13 +148,6 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
 
 <div class="sticky" id="sticky"><button class="cta" data-open>Get my free Plan B Map</button></div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Plan B Map form">
-  <div class="box">
-    <div class="mhead">Before you go: get your free Plan B Map<small>6 quick questions. Takes 2 minutes.</small></div>
-    <button class="x" id="closeModal" aria-label="Close">×</button>
-    <iframe id="formModal" title="Plan B Map form"></iframe>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -194,7 +178,6 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
   if (v) fp.set("whatBest", v.a);
   function src(where){ var f = new URLSearchParams(fp); f.set("form_place", where); return "https://form.jotform.com/" + CONFIG.FORM_ID + "?" + f.toString(); }
   document.getElementById("formHero").src = src("hero");
-  var modalLoaded = false;
 
   // Optional video
   if (CONFIG.YOUTUBE_ID) {
@@ -203,22 +186,8 @@ footer{padding:28px 0 100px;color:var(--mute);font-size:13px;border-top:1px soli
     vw.hidden = false;
   }
 
-  // Modal (intrusive part): after N seconds, on exit intent, or from any CTA
-  var modal = document.getElementById("modal"), started = false, shown = false, submitted = false;
-  function openModal(){
-    if (submitted) return;
-    if (!modalLoaded) { document.getElementById("formModal").src = src("popup"); modalLoaded = true; }
-    modal.classList.add("open"); shown = true;
-    fbq('trackCustom','planb_popup_open');
-  }
-  function closeModal(){ modal.classList.remove("open"); }
-  document.getElementById("closeModal").onclick = closeModal;
-  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
-  document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); openModal(); }); });
-  // Don't pop up on someone already filling in the hero form
-  window.addEventListener("blur", function(){ setTimeout(function(){ if (document.activeElement && document.activeElement.id === "formHero") started = true; }, 0); });
-  setTimeout(function(){ if (!started && !shown) openModal(); }, CONFIG.POPUP_SECONDS * 1000);
-  document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY < 10 && !started && !shown) openModal(); });
+  var submitted = false;
+  document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); document.getElementById("formTop").scrollIntoView({behavior:"smooth"}); }); });
 
   // Sticky button once the hero form scrolls out of view
   var sticky = document.getElementById("sticky");
